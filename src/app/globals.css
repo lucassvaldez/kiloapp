@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #0A0C0A;
+  --bg-surface: #151815;
+  --bg-surface-hover: #1D211D;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --accent: #C8F542;
+  --accent-hover: #B7E632;
+  --accent-soft: rgba(200, 245, 66, 0.14);
+  --text-primary: #F7F9F5;
+  --text-secondary: #9CA39B;
+  --text-muted: #697068;
+}
+
+@theme inline {
+  --color-bg-main: #0A0C0A;
+  --color-surface: #151815;
+  --color-surface-elevated: #1D211D;
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-accent: #C8F542;
+  --color-accent-hover: #B7E632;
+  --color-text-primary: #F7F9F5;
+  --color-text-secondary: #9CA39B;
+  --color-text-muted: #697068;
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html,
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  color-scheme: dark;
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Scrollbar discreta estilo obsidian */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0C0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #252A24;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #363E35;
+}
+
+/* Ocultar scrollbar en tiras horizontales sin perder scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
