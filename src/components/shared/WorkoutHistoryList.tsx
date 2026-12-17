@@ -42,7 +42,7 @@ export function WorkoutHistoryList({
 
   if (sessions.length === 0) {
     return (
-      <div className="rounded-[24px] border border-white/[0.08] bg-[#151815] p-6 text-center text-xs text-[#9CA39B]">
+      <div className="rounded-[24px] border border-white/[0.12] bg-[#1E2424] p-6 text-center text-xs text-[#ACB7B4]">
         Todavía no hay sesiones registradas.
       </div>
     );
@@ -59,14 +59,14 @@ export function WorkoutHistoryList({
         return (
           <article
             key={session.id}
-            className={`overflow-hidden rounded-[24px] border border-white/[0.08] transition-colors ${
-              compact ? "bg-[#0F120F]" : "bg-[#151815]"
+            className={`overflow-hidden rounded-[24px] border border-white/[0.12] transition-colors ${
+              compact ? "bg-[#141919]" : "bg-[#1E2424]"
             }`}
           >
             <button
               type="button"
               onClick={() => toggleExpand(session.id)}
-              className="w-full p-4 text-left transition-colors hover:bg-[#1D211D]/45"
+              className="w-full p-4 text-left transition-colors hover:bg-[#272F2F]/45"
             >
               {/* Nivel 1: Fecha tipo calendario + Título protagonista + Chevron */}
               <div className="flex items-start justify-between gap-3">
@@ -84,7 +84,7 @@ export function WorkoutHistoryList({
                     <h2 className="text-sm font-extrabold leading-snug text-white sm:text-base">
                       {session.routineDayName}
                     </h2>
-                    <p className="mt-0.5 text-xs text-[#9CA39B]">
+                    <p className="mt-0.5 text-xs text-[#ACB7B4]">
                       {session.exercises.length}{" "}
                       {session.exercises.length === 1
                         ? "ejercicio completado"
@@ -94,10 +94,10 @@ export function WorkoutHistoryList({
                 </div>
 
                 <span
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.08] transition-colors ${
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.12] transition-colors ${
                     isExpanded
                       ? "border-[#C8F542]/50 bg-[#C8F542]/15 text-[#C8F542]"
-                      : "bg-[#0A0C0A] text-[#9CA39B]"
+                      : "bg-[#0A0C0A] text-[#ACB7B4]"
                   }`}
                 >
                   <ChevronDown
@@ -111,7 +111,7 @@ export function WorkoutHistoryList({
               {/* Nivel 2: Franja estructurada de 3 métricas */}
               <div className="mt-3.5 grid grid-cols-3 divide-x divide-white/[0.06] rounded-2xl border border-white/[0.06] bg-[#0A0C0A] px-2 py-2 text-center">
                 <div className="px-1">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#697068]">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#85928E]">
                     Duración
                   </p>
                   <p className="tabular-nums mt-0.5 text-xs font-bold text-white sm:text-sm">
@@ -120,7 +120,7 @@ export function WorkoutHistoryList({
                 </div>
 
                 <div className="px-1">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#697068]">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#85928E]">
                     Series
                   </p>
                   <p className="tabular-nums mt-0.5 text-xs font-bold text-white sm:text-sm">
@@ -129,7 +129,7 @@ export function WorkoutHistoryList({
                 </div>
 
                 <div className="px-1">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#697068]">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#85928E]">
                     Volumen
                   </p>
                   <p className="tabular-nums mt-0.5 text-xs font-extrabold text-[#C8F542] sm:text-sm">
@@ -141,9 +141,9 @@ export function WorkoutHistoryList({
 
             {/* Nivel 3: Detalle expandido con tabla alineada de series */}
             {isExpanded && (
-              <div className="space-y-3 border-t border-white/[0.08] bg-[#0A0C0A] p-4">
+              <div className="space-y-3 border-t border-white/[0.12] bg-[#0A0C0A] p-4">
                 {session.notes && (
-                  <div className="rounded-r-xl border-l-2 border-[#C8F542]/70 bg-[#151815] px-3 py-2">
+                  <div className="rounded-2xl border border-white/[0.08] bg-[#1E2424] px-3.5 py-2.5">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-[#C8F542]">
                       Nota de sesión
                     </p>
@@ -166,7 +166,7 @@ export function WorkoutHistoryList({
                     return (
                       <div
                         key={logged.exerciseId}
-                        className="rounded-2xl border border-white/[0.07] bg-[#151815] p-3.5"
+                        className="rounded-2xl border border-white/[0.07] bg-[#1E2424] p-3.5"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
@@ -174,7 +174,7 @@ export function WorkoutHistoryList({
                               {meta?.name ?? "Ejercicio"}
                             </h3>
                             {meta?.muscleGroup && (
-                              <p className="text-[11px] text-[#9CA39B]">
+                              <p className="text-[11px] text-[#ACB7B4]">
                                 {meta.muscleGroup}
                               </p>
                             )}
@@ -189,7 +189,7 @@ export function WorkoutHistoryList({
 
                         {/* Tabla alineada de series */}
                         <div className="mt-3 overflow-hidden rounded-xl border border-white/[0.06] bg-[#0A0C0A]">
-                          <div className="grid grid-cols-4 border-b border-white/[0.06] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#697068]">
+                          <div className="grid grid-cols-4 border-b border-white/[0.06] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#85928E]">
                             <span>Serie</span>
                             <span className="text-right">Carga</span>
                             <span className="text-right">Reps</span>
@@ -206,10 +206,10 @@ export function WorkoutHistoryList({
                                   className={`tabular-nums grid grid-cols-4 items-center px-3 py-1.5 text-xs ${
                                     s.completed
                                       ? "text-[#F7F9F5]"
-                                      : "text-[#697068] line-through"
+                                      : "text-[#85928E] line-through"
                                   }`}
                                 >
-                                  <span className="font-bold text-[#9CA39B]">
+                                  <span className="font-bold text-[#ACB7B4]">
                                     #{s.setNumber}
                                   </span>
                                   <span
@@ -224,7 +224,7 @@ export function WorkoutHistoryList({
                                   <span className="text-right font-semibold">
                                     × {s.reps}
                                   </span>
-                                  <span className="text-right text-[#9CA39B]">
+                                  <span className="text-right text-[#ACB7B4]">
                                     {setVol > 0 ? `${setVol} kg` : "—"}
                                   </span>
                                 </div>

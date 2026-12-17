@@ -42,14 +42,14 @@ function ProgressChartTooltip({
 
   return (
     <div className="rounded-2xl border border-white/10 bg-[#0A0C0A] px-3.5 py-2.5 text-xs shadow-xl">
-      <p className="font-semibold text-[#9CA39B]">{point.label}</p>
+      <p className="font-semibold text-[#ACB7B4]">{point.label}</p>
       <p className="tabular-nums mt-0.5 text-sm font-extrabold text-[#C8F542]">
         {value} kg{" "}
         <span className="text-[11px] font-medium text-white">
           ({metric === "maxWeight" ? `× ${point.bestReps} reps` : "1RM est."})
         </span>
       </p>
-      <p className="tabular-nums mt-0.5 text-[11px] text-[#697068]">
+      <p className="tabular-nums mt-0.5 text-[11px] text-[#85928E]">
         Volumen ejercicio: {point.totalVolume} kg
       </p>
     </div>
@@ -118,7 +118,7 @@ export function StudentProgressTab() {
       </header>
 
       {trackedExercises.length > 0 ? (
-        <section className="rounded-[26px] border border-white/[0.08] bg-[#151815] p-4">
+        <section className="rounded-[26px] border border-white/[0.12] bg-[#1E2424] p-4">
           <ExerciseChartPicker
             options={trackedExercises}
             selectedExerciseId={activeTracked?.exercise.id ?? ""}
@@ -129,7 +129,7 @@ export function StudentProgressTab() {
             <>
               <div className="mt-3 flex items-center justify-between gap-2">
                 <div>
-                  <p className="text-xs text-[#9CA39B]">
+                  <p className="text-xs text-[#ACB7B4]">
                     {activeTracked.exercise.muscleGroup}
                   </p>
                   <div className="mt-0.5 flex items-baseline gap-2">
@@ -159,14 +159,14 @@ export function StudentProgressTab() {
                   </div>
                 </div>
 
-                <div className="inline-flex rounded-full border border-white/[0.08] bg-[#0A0C0A] p-1">
+                <div className="inline-flex rounded-full border border-white/[0.12] bg-[#0A0C0A] p-1">
                   <button
                     type="button"
                     onClick={() => setMetric("maxWeight")}
                     className={`rounded-full px-3 py-1 text-[11px] font-bold ${
                       metric === "maxWeight"
                         ? "bg-[#C8F542] text-[#0A0C0A]"
-                        : "text-[#9CA39B]"
+                        : "text-[#ACB7B4]"
                     }`}
                   >
                     Peso Máx
@@ -177,7 +177,7 @@ export function StudentProgressTab() {
                     className={`rounded-full px-3 py-1 text-[11px] font-bold ${
                       metric === "estimated1RM"
                         ? "bg-[#C8F542] text-[#0A0C0A]"
-                        : "text-[#9CA39B]"
+                        : "text-[#ACB7B4]"
                     }`}
                   >
                     1RM Est.
@@ -199,13 +199,13 @@ export function StudentProgressTab() {
                       />
                       <XAxis
                         dataKey="label"
-                        stroke="#697068"
+                        stroke="#85928E"
                         fontSize={11}
                         tickLine={false}
                         axisLine={false}
                       />
                       <YAxis
-                        stroke="#697068"
+                        stroke="#85928E"
                         fontSize={11}
                         tickLine={false}
                         axisLine={false}
@@ -242,7 +242,7 @@ export function StudentProgressTab() {
           )}
         </section>
       ) : (
-        <div className="rounded-[24px] border border-white/[0.08] bg-[#151815] p-6 text-center text-xs text-[#9CA39B]">
+        <div className="rounded-[24px] border border-white/[0.12] bg-[#1E2424] p-6 text-center text-xs text-[#ACB7B4]">
           Completá tu primer entrenamiento para visualizar tu gráfico de cargas.
         </div>
       )}

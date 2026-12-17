@@ -56,7 +56,7 @@ export function ExerciseChartPicker({
           type="button"
           disabled={options.length <= 1}
           onClick={() => stepExercise(-1)}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#0A0C0A] text-white transition-colors hover:border-[#C8F542]/60 disabled:opacity-35 active:scale-95"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-[#0A0C0A] text-white transition-colors hover:border-[#C8F542]/60 disabled:opacity-35 active:scale-95"
           aria-label="Ejercicio anterior"
         >
           <ChevronLeft className="h-4 w-4" />
@@ -68,20 +68,20 @@ export function ExerciseChartPicker({
           className={`flex h-11 min-w-0 flex-1 items-center justify-between gap-2 rounded-full border px-4 text-left transition-colors ${
             isOpen
               ? "border-[#C8F542] bg-[#0A0C0A]"
-              : "border-white/[0.08] bg-[#0A0C0A] hover:border-[#C8F542]/50"
+              : "border-white/[0.12] bg-[#0A0C0A] hover:border-[#C8F542]/50"
           }`}
         >
           <div className="flex min-w-0 items-center gap-2">
             <span className="truncate text-xs font-bold text-white sm:text-sm">
               {activeOption.exercise.name}
             </span>
-            <span className="hidden shrink-0 rounded-full bg-[#151815] px-2 py-0.5 text-[10px] font-semibold text-[#C8F542] sm:inline-block">
+            <span className="hidden shrink-0 rounded-full bg-[#1E2424] px-2 py-0.5 text-[10px] font-semibold text-[#C8F542] sm:inline-block">
               {activeOption.exercise.muscleGroup}
             </span>
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">
-            <span className="tabular-nums text-[11px] font-semibold text-[#9CA39B]">
+            <span className="tabular-nums text-[11px] font-semibold text-[#ACB7B4]">
               {activeIndex + 1}/{options.length}
             </span>
             <ChevronDown
@@ -96,7 +96,7 @@ export function ExerciseChartPicker({
           type="button"
           disabled={options.length <= 1}
           onClick={() => stepExercise(1)}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#0A0C0A] text-white transition-colors hover:border-[#C8F542]/60 disabled:opacity-35 active:scale-95"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-[#0A0C0A] text-white transition-colors hover:border-[#C8F542]/60 disabled:opacity-35 active:scale-95"
           aria-label="Ejercicio siguiente"
         >
           <ChevronRight className="h-4 w-4" />
@@ -106,19 +106,19 @@ export function ExerciseChartPicker({
       {isOpen && (
         <div className="rounded-[22px] border border-white/10 bg-[#0A0C0A] p-3 shadow-2xl">
           <div className="relative mb-2.5">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#697068]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#85928E]" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar ejercicio o grupo muscular..."
-              className="w-full rounded-full border border-white/[0.08] bg-[#151815] py-2 pl-9 pr-4 text-xs text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
+              className="w-full rounded-full border border-white/[0.12] bg-[#1E2424] py-2 pl-9 pr-4 text-xs text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
             />
           </div>
 
           <div className="max-h-60 space-y-1 overflow-y-auto pr-1">
             {filteredOptions.length === 0 ? (
-              <p className="py-4 text-center text-xs text-[#697068]">
+              <p className="py-4 text-center text-xs text-[#85928E]">
                 Sin coincidencias para &ldquo;{query}&rdquo;
               </p>
             ) : (
@@ -139,7 +139,7 @@ export function ExerciseChartPicker({
                     className={`flex w-full items-center justify-between gap-2 rounded-2xl px-3 py-2.5 text-left transition-colors ${
                       isSelected
                         ? "bg-[#C8F542] text-[#0A0C0A]"
-                        : "bg-[#151815]/70 text-white hover:bg-[#1D211D]"
+                        : "bg-[#1E2424]/70 text-white hover:bg-[#272F2F]"
                     }`}
                   >
                     <div className="min-w-0">
@@ -148,7 +148,7 @@ export function ExerciseChartPicker({
                       </p>
                       <p
                         className={`text-[11px] ${
-                          isSelected ? "text-[#0A0C0A]/75" : "text-[#9CA39B]"
+                          isSelected ? "text-[#0A0C0A]/75" : "text-[#ACB7B4]"
                         }`}
                       >
                         {exercise.muscleGroup} · {points.length}{" "}

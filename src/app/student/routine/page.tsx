@@ -23,7 +23,7 @@ export default function StudentRoutinePage() {
     <Suspense
       fallback={
         <div className="mx-auto min-h-screen max-w-md bg-[#0A0C0A] px-4 py-6">
-          <div className="h-56 animate-pulse rounded-[28px] bg-[#151815]" />
+          <div className="h-56 animate-pulse rounded-[28px] bg-[#1E2424]" />
         </div>
       }
     >

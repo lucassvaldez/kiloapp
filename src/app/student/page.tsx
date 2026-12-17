@@ -7,11 +7,12 @@ import {
   StudentDashboardTab,
   StudentTabKey,
 } from "@/components/student/StudentDashboardTab";
+import { useApp } from "@/context/AppContext";
 import { StudentRoutineTab } from "@/components/student/StudentRoutineTab";
 import { StudentProgressTab } from "@/components/student/StudentProgressTab";
 import { StudentHistoryTab } from "@/components/student/StudentHistoryTab";
 import { StudentProfileTab } from "@/components/student/StudentProfileTab";
-import { FloatingBottomNav } from "@/components/shared/FloatingBottomNav";
+import { PortalNavDrawer } from "@/components/shared/PortalNavDrawer";
 
 const VALID_TABS: StudentTabKey[] = [
   "home",
@@ -31,6 +32,7 @@ function parseTabParam(raw: string | null): StudentTabKey | null {
 function StudentPortalInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { activeStudent, setRole } = useApp();
   const tabFromUrl = parseTabParam(searchParams.get("tab"));
   const [selectedTab, setSelectedTab] = useState<StudentTabKey>(
     () => tabFromUrl ?? "home"
@@ -57,24 +59,38 @@ function StudentPortalInner() {
     { key: "profile", label: "Perfil", icon: User },
   ];
 
-  return (
-    <div className="mx-auto min-h-screen max-w-md bg-[#0A0C0A] pb-32 text-[#F7F9F5] sm:border-x sm:border-white/[0.06]">
-      <main className="px-4 pt-5">
-        {activeTab === "home" && (
-          <StudentDashboardTab onNavigateTab={handleSelectTab} />
-        )}
-        {activeTab === "routine" && <StudentRoutineTab />}
-        {activeTab === "progress" && <StudentProgressTab />}
-        {activeTab === "history" && <StudentHistoryTab />}
-        {activeTab === "profile" && <StudentProfileTab />}
-      </main>
+  const activeSectionLabel =
+    navItems.find((item) => item.key === activeTab)?.label ?? "Inicio";
 
-      <FloatingBottomNav
-        ariaLabel="Navegación principal del alumno"
+  return (
+    <div className="mx-auto flex min-h-screen max-w-md flex-col bg-[#1E2424] text-[#F7F9F5] sm:border-x sm:border-white/[0.08]">
+      <PortalNavDrawer
+        brandLabel="KiloApp"
+        sectionLabel={activeSectionLabel}
+        userInitials={activeStudent?.avatarInitials ?? "KA"}
+        userName={activeStudent?.name ?? "Alumno"}
+        userSubtitle={activeStudent?.goal || "Entrenamiento Personalizado"}
         items={navItems}
         activeKey={activeTab}
         onSelect={(key) => handleSelectTab(key as StudentTabKey)}
+        onProfileClick={() => handleSelectTab("profile")}
+        onLogout={() => {
+          setRole(null);
+          router.push("/");
+        }}
       />
+
+      <main className="flex-1 rounded-t-[36px] bg-[#0B0D0B] px-4 pb-16 pt-6 text-[#F7F9F5] shadow-[0_-10px_32px_rgba(10,12,10,0.14)]">
+        <div key={activeTab} className="animate-kilo-fade-up">
+          {activeTab === "home" && (
+            <StudentDashboardTab onNavigateTab={handleSelectTab} />
+          )}
+          {activeTab === "routine" && <StudentRoutineTab />}
+          {activeTab === "progress" && <StudentProgressTab />}
+          {activeTab === "history" && <StudentHistoryTab />}
+          {activeTab === "profile" && <StudentProfileTab />}
+        </div>
+      </main>
     </div>
   );
 }
@@ -84,7 +100,7 @@ export default function StudentPortalPage() {
     <Suspense
       fallback={
         <div className="mx-auto min-h-screen max-w-md bg-[#0A0C0A] px-4 py-6">
-          <div className="h-44 animate-pulse rounded-[28px] bg-[#151815]" />
+          <div className="h-44 animate-pulse rounded-[28px] bg-[#1E2424]" />
         </div>
       }
     >

@@ -100,7 +100,7 @@ export function DayPillCarousel({
               variant === "surface"
                 ? isActive
                   ? "bg-[#C8F542] text-[#0A0C0A] shadow-[0_4px_16px_rgba(200,245,66,0.28)]"
-                  : "border border-white/[0.08] bg-[#151815] text-[#9CA39B] hover:border-white/20 hover:text-white"
+                  : "border border-white/[0.12] bg-[#1E2424] text-[#ACB7B4] hover:border-white/20 hover:text-white"
                 : isActive
                 ? "bg-[#C8F542] text-[#0A0C0A] shadow-[0_4px_14px_rgba(200,245,66,0.25)]"
                 : "border border-white/15 bg-[#0A0C0A]/75 text-[#D0D5CE] backdrop-blur-md hover:border-white/30 hover:text-white";

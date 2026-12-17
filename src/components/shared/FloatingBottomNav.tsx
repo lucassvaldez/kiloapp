@@ -31,7 +31,7 @@ export function FloatingBottomNav({
   return (
     <nav
       aria-label={ariaLabel}
-      className={`fixed bottom-3 left-1/2 z-40 h-[72px] w-[calc(100%-1.5rem)] max-w-[440px] -translate-x-1/2 rounded-full border border-white/10 bg-[#151815]/95 p-1.5 shadow-[0_14px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl ${
+      className={`fixed bottom-3 left-1/2 z-40 h-[72px] w-[calc(100%-1.5rem)] max-w-[440px] -translate-x-1/2 rounded-full border border-white/10 bg-[#1E2424]/95 p-1.5 shadow-[0_14px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl ${
         mobileOnly ? "lg:hidden" : ""
       }`}
     >
@@ -54,8 +54,8 @@ export function FloatingBottomNav({
                 isActive
                   ? "bg-[#C8F542] text-[#0A0C0A] shadow-sm"
                   : item.variant === "danger"
-                    ? "text-[#9CA39B] hover:text-red-400"
-                    : "text-[#9CA39B] hover:text-white"
+                    ? "text-[#ACB7B4] hover:text-red-400"
+                    : "text-[#ACB7B4] hover:text-white"
               }`}
             >
               <Icon

@@ -38,9 +38,9 @@ export function StudentHistoryTab() {
       </header>
 
       <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-[24px] border border-white/[0.08] bg-[#151815] p-4">
+        <div className="rounded-[24px] border border-white/[0.12] bg-[#1E2424] p-4">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#9CA39B]">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#ACB7B4]">
               Total Sesiones
             </span>
             <CalendarCheck2 className="h-4 w-4 text-[#C8F542]" />
@@ -50,9 +50,9 @@ export function StudentHistoryTab() {
           </p>
         </div>
 
-        <div className="rounded-[24px] border border-white/[0.08] bg-[#151815] p-4">
+        <div className="rounded-[24px] border border-white/[0.12] bg-[#1E2424] p-4">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#9CA39B]">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#ACB7B4]">
               Volumen Total
             </span>
             <Dumbbell className="h-4 w-4 text-[#C8F542]" />

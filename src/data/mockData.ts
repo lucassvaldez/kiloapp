@@ -2,6 +2,7 @@ import {
   Exercise,
   MuscleGroup,
   Routine,
+  RoutineTemplate,
   Student,
   Trainer,
   WorkoutSession,
@@ -33,6 +34,8 @@ export const INITIAL_TRAINERS: Trainer[] = [
     bio: "Entrenador certificado en fuerza e hipertrofia. +8 años acompañando alumnos presenciales y online.",
     instagram: "@ernestoescobar.coach",
     youtube: "youtube.com/@kilolab",
+    paymentAlias: "ernesto.kilo.mp",
+    inviteCredits: 5,
     avatarInitials: "EE",
     status: "active",
     joinedAt: "2026-01-15",
@@ -48,6 +51,7 @@ export const INITIAL_TRAINERS: Trainer[] = [
     phone: "+54 9 11 6104-3382",
     instagram: "@camilarossi.fit",
     tiktok: "@camilarossi.fit",
+    inviteCredits: 8,
     avatarInitials: "CR",
     status: "active",
     joinedAt: "2026-02-04",
@@ -61,6 +65,7 @@ export const INITIAL_TRAINERS: Trainer[] = [
     specialty: "Powerlifting y Fuerza Base",
     age: 35,
     instagram: "@ironcoach.arg",
+    inviteCredits: 4,
     avatarInitials: "DF",
     status: "active",
     joinedAt: "2026-03-19",
@@ -72,6 +77,7 @@ export const INITIAL_TRAINERS: Trainer[] = [
     email: "sofia@metaboliclab.fit",
     studioName: "Metabolic Lab",
     specialty: "HIIT y Acondicionamiento",
+    inviteCredits: 2,
     avatarInitials: "SP",
     status: "suspended",
     joinedAt: "2026-04-08",
@@ -91,6 +97,9 @@ export const INITIAL_STUDENTS: Student[] = [
     experienceLevel: "Intermedio",
     healthNotes: "Sin lesiones activas.",
     onboardingCompleted: true,
+    monthlyFee: 35000,
+    feeStatus: "paid",
+    feeDueDate: "2027-01-05",
     avatarInitials: "LV",
     status: "active",
     joinedAt: "2026-09-10",
@@ -107,6 +116,9 @@ export const INITIAL_STUDENTS: Student[] = [
     age: 24,
     experienceLevel: "Intermedio",
     onboardingCompleted: true,
+    monthlyFee: 35000,
+    feeStatus: "due_soon",
+    feeDueDate: "2026-12-18",
     avatarInitials: "VM",
     status: "active",
     joinedAt: "2026-10-02",
@@ -123,6 +135,9 @@ export const INITIAL_STUDENTS: Student[] = [
     age: 31,
     experienceLevel: "Principiante",
     onboardingCompleted: true,
+    monthlyFee: 30000,
+    feeStatus: "overdue",
+    feeDueDate: "2026-12-05",
     avatarInitials: "TH",
     status: "inactive",
     joinedAt: "2026-08-22",
@@ -137,6 +152,9 @@ export const INITIAL_STUDENTS: Student[] = [
     phone: "",
     goal: "",
     onboardingCompleted: false,
+    monthlyFee: 35000,
+    feeStatus: "due_soon",
+    feeDueDate: "2026-12-20",
     avatarInitials: "NA",
     status: "active",
     joinedAt: "2026-12-16",
@@ -981,5 +999,53 @@ export const INITIAL_WORKOUT_SESSIONS: WorkoutSession[] = [
         ],
       },
     ],
+  },
+];
+
+function cloneTemplateDays(
+  sourceDays: RoutineTemplate["days"],
+  prefix: string
+): RoutineTemplate["days"] {
+  return sourceDays.map((day, dIdx) => ({
+    ...day,
+    id: `${prefix}-d-${dIdx + 1}`,
+    dayNumber: dIdx + 1,
+    exercises: day.exercises.map((ex, eIdx) => ({
+      ...ex,
+      id: `${prefix}-e-${dIdx + 1}-${eIdx + 1}`,
+    })),
+  }));
+}
+
+export const INITIAL_ROUTINE_TEMPLATES: RoutineTemplate[] = [
+  {
+    id: "tpl-1",
+    trainerId: "trainer-1",
+    name: "Hipertrofia 5 Días (Base)",
+    description:
+      "División de 5 días con sobrecarga progresiva en básicos, volumen de brazos y acondicionamiento.",
+    goalTag: "Hipertrofia",
+    days: cloneTemplateDays(INITIAL_ROUTINES[0].days, "tpl-1"),
+    createdAt: "2026-12-01",
+  },
+  {
+    id: "tpl-2",
+    trainerId: "trainer-1",
+    name: "Recomposición Torso / Pierna",
+    description:
+      "Enfoque en cadena posterior, glúteos y gasto calórico eficiente.",
+    goalTag: "Recomposición",
+    days: cloneTemplateDays(INITIAL_ROUTINES[1].days, "tpl-2"),
+    createdAt: "2026-11-28",
+  },
+  {
+    id: "tpl-3",
+    trainerId: "trainer-1",
+    name: "Fuerza y Base Full Body",
+    description:
+      "Ideal para principiantes o alumnos de 1 a 3 estímulos semanales.",
+    goalTag: "Fuerza Base",
+    days: cloneTemplateDays(INITIAL_ROUTINES[2].days, "tpl-3"),
+    createdAt: "2026-11-15",
   },
 ];

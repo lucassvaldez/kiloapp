@@ -13,10 +13,12 @@ import {
   X,
 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { useMobileKeyboardOpen } from "@/lib/useMobileKeyboardOpen";
 import { UserRole } from "@/types";
 
 export function DemoRoleSwitcher() {
   const [isOpen, setIsOpen] = useState(false);
+  const isKeyboardOpen = useMobileKeyboardOpen();
   const pathname = usePathname();
   const router = useRouter();
   const {
@@ -49,32 +51,32 @@ export function DemoRoleSwitcher() {
     ) {
       return "bottom-24 right-3";
     }
-    if (pathname.startsWith("/student")) return "bottom-24 right-3";
-    if (pathname.startsWith("/trainer") || pathname.startsWith("/admin")) {
-      return "bottom-24 right-3 lg:bottom-4 lg:right-4";
-    }
-    return "bottom-4 right-4";
+    return "bottom-5 right-4";
   })();
+
+  if (isKeyboardOpen && !isOpen) {
+    return null;
+  }
 
   return (
     <div
       className={`fixed ${positionClass} z-50 flex flex-col items-end gap-2`}
     >
       {isOpen && (
-        <div className="w-72 max-w-[calc(100vw-1.5rem)] rounded-[24px] border border-white/10 bg-[#151815]/95 p-3.5 shadow-2xl backdrop-blur-xl">
-          <div className="mb-2.5 flex items-center justify-between border-b border-white/[0.08] pb-2.5">
+        <div className="w-72 max-w-[calc(100vw-1.5rem)] rounded-[24px] border border-white/10 bg-[#1E2424]/95 p-3.5 shadow-2xl backdrop-blur-xl">
+          <div className="mb-2.5 flex items-center justify-between border-b border-white/[0.12] pb-2.5">
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-[#C8F542]">
                 Selector Rápido MVP
               </p>
-              <p className="text-[11px] text-[#9CA39B]">
+              <p className="text-[11px] text-[#ACB7B4]">
                 Navegá sin trabas entre vistas
               </p>
             </div>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="rounded-full p-1.5 text-[#9CA39B] transition-colors hover:bg-[#1D211D] hover:text-white"
+              className="rounded-full p-1.5 text-[#ACB7B4] transition-colors hover:bg-[#272F2F] hover:text-white"
               aria-label="Cerrar selector de roles"
             >
               <X className="h-4 w-4" />
@@ -88,7 +90,7 @@ export function DemoRoleSwitcher() {
               className={`flex w-full items-center justify-between rounded-2xl px-3 py-2 text-left text-xs font-semibold transition-colors ${
                 pathname === "/"
                   ? "bg-[#C8F542] text-[#0A0C0A]"
-                  : "bg-[#1D211D]/80 text-[#F7F9F5] hover:bg-[#1D211D]"
+                  : "bg-[#272F2F]/80 text-[#F7F9F5] hover:bg-[#272F2F]"
               }`}
             >
               <span className="flex items-center gap-2">
@@ -104,7 +106,7 @@ export function DemoRoleSwitcher() {
               className={`flex w-full items-center justify-between rounded-2xl px-3 py-2 text-left text-xs font-semibold transition-colors ${
                 pathname.startsWith("/admin")
                   ? "bg-[#C8F542] text-[#0A0C0A]"
-                  : "bg-[#1D211D]/80 text-[#F7F9F5] hover:bg-[#1D211D]"
+                  : "bg-[#272F2F]/80 text-[#F7F9F5] hover:bg-[#272F2F]"
               }`}
             >
               <span className="flex items-center gap-2">
@@ -120,7 +122,7 @@ export function DemoRoleSwitcher() {
               className={`flex w-full items-center justify-between rounded-2xl px-3 py-2 text-left text-xs font-semibold transition-colors ${
                 pathname.startsWith("/trainer")
                   ? "bg-[#C8F542] text-[#0A0C0A]"
-                  : "bg-[#1D211D]/80 text-[#F7F9F5] hover:bg-[#1D211D]"
+                  : "bg-[#272F2F]/80 text-[#F7F9F5] hover:bg-[#272F2F]"
               }`}
             >
               <span className="flex items-center gap-2">
@@ -136,7 +138,7 @@ export function DemoRoleSwitcher() {
               className={`rounded-2xl border p-2.5 transition-colors ${
                 pathname.startsWith("/student")
                   ? "border-[#C8F542]/45 bg-[#C8F542]/10"
-                  : "border-white/[0.08] bg-[#1D211D]/50"
+                  : "border-white/[0.12] bg-[#272F2F]/50"
               }`}
             >
               <button
@@ -148,7 +150,7 @@ export function DemoRoleSwitcher() {
                   <Smartphone className="h-3.5 w-3.5 text-[#C8F542]" />
                   Vista Alumno (Mobile-First)
                 </span>
-                <span className="text-[10px] text-[#9CA39B]">/student</span>
+                <span className="text-[10px] text-[#ACB7B4]">/student</span>
               </button>
 
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -167,7 +169,7 @@ export function DemoRoleSwitcher() {
                       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                         selected
                           ? "bg-[#C8F542] text-[#0A0C0A]"
-                          : "bg-[#0A0C0A] text-[#9CA39B] hover:text-white"
+                          : "bg-[#0A0C0A] text-[#ACB7B4] hover:text-white"
                       }`}
                     >
                       <UserCheck className="h-3 w-3" />
@@ -179,14 +181,14 @@ export function DemoRoleSwitcher() {
             </div>
           </div>
 
-          <div className="mt-3 border-t border-white/[0.08] pt-2.5">
+          <div className="mt-3 border-t border-white/[0.12] pt-2.5">
             <button
               type="button"
               onClick={() => {
                 resetDemoData();
                 setIsOpen(false);
               }}
-              className="flex w-full items-center justify-center gap-1.5 rounded-full border border-white/[0.08] bg-[#0A0C0A] px-3 py-2 text-[11px] font-semibold text-[#9CA39B] transition-colors hover:text-white"
+              className="flex w-full items-center justify-center gap-1.5 rounded-full border border-white/[0.12] bg-[#0A0C0A] px-3 py-2 text-[11px] font-semibold text-[#ACB7B4] transition-colors hover:text-white"
             >
               <RotateCcw className="h-3 w-3" />
               Reiniciar datos demo locales
@@ -198,12 +200,12 @@ export function DemoRoleSwitcher() {
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="flex items-center gap-2 rounded-full border border-white/10 bg-[#151815]/95 px-3.5 py-2 text-xs font-semibold text-[#F7F9F5] shadow-lg backdrop-blur-xl transition-all hover:border-[#C8F542]/60 hover:bg-[#1D211D]"
+        className="flex items-center gap-2 rounded-full border border-white/10 bg-[#1E2424]/95 px-3.5 py-2 text-xs font-semibold text-[#F7F9F5] shadow-lg backdrop-blur-xl transition-all hover:border-[#C8F542]/60 hover:bg-[#272F2F]"
       >
         <span className="h-2 w-2 rounded-full bg-[#C8F542] shadow-[0_0_8px_#C8F542]" />
         <span>{currentLabel}</span>
         <ChevronUp
-          className={`h-3.5 w-3.5 text-[#9CA39B] transition-transform ${
+          className={`h-3.5 w-3.5 text-[#ACB7B4] transition-transform ${
             isOpen ? "rotate-180" : ""
           }`}
         />

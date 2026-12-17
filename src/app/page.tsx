@@ -197,17 +197,28 @@ function LoginPageContent() {
     : undefined;
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#0A0C0A] text-[#F7F9F5]">
-      {/* Brillo sutil Volt-Lime */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-44 left-1/3 h-96 w-[40rem] rounded-full bg-[#C8F542]/10 blur-[140px]"
-      />
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-[#1E2424] text-[#F7F9F5]">
+      {/* Barra superior en gris contenedor */}
+      <header className="mx-auto flex min-h-[88px] w-full max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+        <div className="inline-flex items-center gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#C8F542] text-[#0A0C0A] shadow-[0_4px_12px_rgba(200,245,66,0.3)]">
+            <Dumbbell className="h-5 w-5 stroke-[2.5]" />
+          </span>
+          <span className="text-base font-extrabold tracking-tight text-white">
+            KiloApp
+          </span>
+        </div>
 
-      <main className="relative mx-auto flex min-h-screen max-w-6xl flex-col justify-start px-4 pt-4 pb-20 sm:justify-center sm:px-6 lg:grid lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-8 lg:py-8">
+        <span className="rounded-full border border-white/[0.12] bg-[#272F2F] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#C8F542] shadow-sm">
+          B2B Fitness
+        </span>
+      </header>
+
+      <main className="relative flex-1 rounded-t-[36px] bg-[#0B0D0B] text-[#F7F9F5] shadow-[0_-10px_34px_rgba(10,12,10,0.16)] lg:mx-auto lg:mb-6 lg:w-[calc(100%-3rem)] lg:max-w-6xl lg:rounded-[36px]">
+        <div className="mx-auto flex max-w-6xl flex-col justify-start px-4 pt-5 pb-20 sm:justify-center sm:px-6 lg:grid lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-8 lg:py-8">
         {/* Mini banner deportivo en móvil con fotografía nítida a la derecha */}
         <section className="mx-auto mb-3.5 w-full max-w-md lg:hidden">
-          <div className="relative flex min-h-[176px] flex-col justify-between overflow-hidden rounded-[26px] border border-white/10 bg-[#151815] p-4 shadow-xl">
+          <div className="relative flex min-h-[176px] flex-col justify-between overflow-hidden rounded-[26px] border border-white/10 bg-[#1E2424] p-4 shadow-xl">
             <img
               src="/images/plan-strength.jpg"
               alt="Atleta KiloApp entrenando"
@@ -253,7 +264,7 @@ function LoginPageContent() {
 
         {/* Columna izquierda: Hero Fotográfico Deportivo (solo Desktop) */}
         <section className="hidden lg:col-span-6 lg:block">
-          <div className="relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-[32px] border border-white/10 bg-[#151815] p-6 shadow-2xl sm:p-8 lg:min-h-[600px]">
+          <div className="relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-[32px] border border-white/10 bg-[#1E2424] p-6 shadow-2xl sm:p-8 lg:min-h-[600px]">
             <img
               src="/images/hero-athlete.jpg"
               alt="Atleta entrenando en estudio KiloApp"
@@ -276,7 +287,7 @@ function LoginPageContent() {
                 </span>
                 <span className="text-xs font-bold tracking-wide text-white">
                   KILOAPP{" "}
-                  <span className="font-normal text-[#9CA39B]">
+                  <span className="font-normal text-[#ACB7B4]">
                     · B2B FITNESS
                   </span>
                 </span>
@@ -308,7 +319,7 @@ function LoginPageContent() {
                   <p className="mt-1.5 text-sm font-bold text-white">
                     Mobile
                   </p>
-                  <p className="text-[11px] text-[#9CA39B]">1 toque carga</p>
+                  <p className="text-[11px] text-[#ACB7B4]">1 toque carga</p>
                 </div>
 
                 <div className="rounded-2xl border border-white/10 bg-[#0A0C0A]/75 p-3 backdrop-blur-md">
@@ -316,7 +327,7 @@ function LoginPageContent() {
                   <p className="tabular-nums mt-1.5 text-sm font-bold text-white">
                     {exercises.length} Ejerc.
                   </p>
-                  <p className="text-[11px] text-[#9CA39B]">YouTube HD</p>
+                  <p className="text-[11px] text-[#ACB7B4]">YouTube HD</p>
                 </div>
 
                 <div className="rounded-2xl border border-white/10 bg-[#0A0C0A]/75 p-3 backdrop-blur-md">
@@ -325,11 +336,11 @@ function LoginPageContent() {
                     {students.filter((s) => s.status === "active").length}{" "}
                     Activos
                   </p>
-                  <p className="text-[11px] text-[#9CA39B]">PRs en vivo</p>
+                  <p className="text-[11px] text-[#ACB7B4]">PRs en vivo</p>
                 </div>
               </div>
 
-              <p className="hidden items-center gap-2 text-xs text-[#9CA39B] lg:flex">
+              <p className="hidden items-center gap-2 text-xs text-[#ACB7B4] lg:flex">
                 <CheckCircle2 className="h-3.5 w-3.5 text-[#C8F542]" />
                 Acceso instantáneo para alumnos con código privado · Sin
                 registro previo
@@ -340,7 +351,7 @@ function LoginPageContent() {
 
         {/* Columna derecha: Acceso Alumno por Código o Portal Entrenador */}
         <section className="lg:col-span-6">
-          <div className="mx-auto w-full max-w-md rounded-[28px] border border-white/[0.08] bg-[#151815] p-5 shadow-2xl sm:rounded-[32px] sm:p-8">
+          <div className="mx-auto w-full max-w-md rounded-[28px] border border-white/[0.12] bg-[#1E2424] p-5 shadow-2xl sm:rounded-[32px] sm:p-8">
             {entryMode === "student" ? (
               <div className="space-y-4">
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#C8F542]/30 bg-[#C8F542]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#C8F542]">
@@ -352,7 +363,7 @@ function LoginPageContent() {
                   <h2 className="text-2xl font-extrabold tracking-tight text-white">
                     Ingresar como Alumno
                   </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[#9CA39B]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#ACB7B4]">
                     Ingresá el código de invitación de tu entrenador para ver tu
                     rutina del día.
                   </p>
@@ -362,7 +373,7 @@ function LoginPageContent() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="invite-code"
-                      className="block text-xs font-medium text-[#9CA39B]"
+                      className="block text-xs font-medium text-[#ACB7B4]"
                     >
                       Código de invitación
                     </label>
@@ -403,7 +414,7 @@ function LoginPageContent() {
 
                 {/* Códigos demo rápidos */}
                 <div className="rounded-2xl border border-white/[0.06] bg-[#0A0C0A] p-3.5">
-                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#697068]">
+                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#85928E]">
                     Códigos demo para probar
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -419,13 +430,13 @@ function LoginPageContent() {
                           inviteCode.trim().toUpperCase() ===
                           s.inviteCode.toUpperCase()
                             ? "border-[#C8F542] bg-[#C8F542]/15 text-[#C8F542]"
-                            : "border-white/[0.08] bg-[#151815] text-[#F7F9F5] hover:border-[#C8F542]/50"
+                            : "border-white/[0.12] bg-[#1E2424] text-[#F7F9F5] hover:border-[#C8F542]/50"
                         }`}
                       >
                         <span className="font-mono font-bold text-[#C8F542]">
                           {s.inviteCode}
                         </span>
-                        <span className="text-[#9CA39B]">
+                        <span className="text-[#ACB7B4]">
                           ·{" "}
                           {s.onboardingCompleted === false
                             ? "Nuevo ingreso"
@@ -437,14 +448,14 @@ function LoginPageContent() {
                 </div>
 
                 {/* Separador + botón para profesores */}
-                <div className="border-t border-white/[0.08] pt-4">
+                <div className="border-t border-white/[0.12] pt-4">
                   <button
                     type="button"
                     onClick={() => {
                       setEntryMode("trainer");
                       setStudentError(null);
                     }}
-                    className="flex w-full items-center justify-between rounded-2xl border border-white/[0.08] bg-[#0A0C0A] px-4 py-3 text-left transition-colors hover:border-[#C8F542]/50"
+                    className="flex w-full items-center justify-between rounded-2xl border border-white/[0.12] bg-[#0A0C0A] px-4 py-3 text-left transition-colors hover:border-[#C8F542]/50"
                   >
                     <div className="flex items-center gap-3">
                       <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#C8F542]/15 text-[#C8F542]">
@@ -454,7 +465,7 @@ function LoginPageContent() {
                         <p className="text-xs font-bold text-white">
                           ¿Sos entrenador?
                         </p>
-                        <p className="text-[11px] text-[#9CA39B]">
+                        <p className="text-[11px] text-[#ACB7B4]">
                           Ingresar como profesor
                         </p>
                       </div>
@@ -476,7 +487,7 @@ function LoginPageContent() {
                   <h2 className="text-2xl font-extrabold tracking-tight text-white">
                     Completá tus datos
                   </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[#9CA39B]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#ACB7B4]">
                     Información básica para que tu entrenador personalice tu
                     seguimiento.
                   </p>
@@ -487,7 +498,7 @@ function LoginPageContent() {
                     <div className="col-span-2 space-y-1">
                       <label
                         htmlFor="onb-name"
-                        className="block text-xs font-medium text-[#9CA39B]"
+                        className="block text-xs font-medium text-[#ACB7B4]"
                       >
                         Nombre completo *
                       </label>
@@ -497,13 +508,13 @@ function LoginPageContent() {
                         value={onbName}
                         onChange={(e) => setOnbName(e.target.value)}
                         placeholder="Ej: Mateo Benítez"
-                        className="w-full rounded-2xl border border-white/[0.08] bg-[#0A0C0A] px-3.5 py-2.5 text-sm text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
+                        className="w-full rounded-2xl border border-white/[0.12] bg-[#0A0C0A] px-3.5 py-2.5 text-sm text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
                       />
                     </div>
                     <div className="col-span-1 space-y-1">
                       <label
                         htmlFor="onb-age"
-                        className="block text-xs font-medium text-[#9CA39B]"
+                        className="block text-xs font-medium text-[#ACB7B4]"
                       >
                         Edad *
                       </label>
@@ -515,7 +526,7 @@ function LoginPageContent() {
                         value={onbAge}
                         onChange={(e) => setOnbAge(e.target.value)}
                         placeholder="26"
-                        className="tabular-nums w-full rounded-2xl border border-white/[0.08] bg-[#0A0C0A] px-3 py-2.5 text-center text-sm text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
+                        className="tabular-nums w-full rounded-2xl border border-white/[0.12] bg-[#0A0C0A] px-3 py-2.5 text-center text-sm text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
                       />
                     </div>
                   </div>
@@ -523,25 +534,25 @@ function LoginPageContent() {
                   <div className="space-y-1">
                     <label
                       htmlFor="onb-phone"
-                      className="block text-xs font-medium text-[#9CA39B]"
+                      className="block text-xs font-medium text-[#ACB7B4]"
                     >
                       Teléfono / WhatsApp *
                     </label>
                     <div className="relative">
-                      <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#697068]" />
+                      <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#85928E]" />
                       <input
                         id="onb-phone"
                         type="tel"
                         value={onbPhone}
                         onChange={(e) => setOnbPhone(e.target.value)}
                         placeholder="+54 9 11 ..."
-                        className="w-full rounded-2xl border border-white/[0.08] bg-[#0A0C0A] py-2.5 pl-9 pr-3 text-sm text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
+                        className="w-full rounded-2xl border border-white/[0.12] bg-[#0A0C0A] py-2.5 pl-9 pr-3 text-sm text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
                       />
                     </div>
                   </div>
 
                   {/* Apartado separado de campos opcionales */}
-                  <div className="space-y-3 rounded-2xl border border-white/[0.06] bg-[#0F120F] p-3.5">
+                  <div className="space-y-3 rounded-2xl border border-white/[0.06] bg-[#141919] p-3.5">
                     <div className="flex items-center justify-between gap-2 border-b border-white/[0.06] pb-2">
                       <p className="text-xs font-bold text-white">
                         Información adicional{" "}
@@ -554,28 +565,28 @@ function LoginPageContent() {
                     <div className="space-y-1">
                       <label
                         htmlFor="onb-email"
-                        className="block text-xs font-medium text-[#9CA39B]"
+                        className="block text-xs font-medium text-[#ACB7B4]"
                       >
                         Correo de contacto
                       </label>
                       <div className="relative">
-                        <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#697068]" />
+                        <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#85928E]" />
                         <input
                           id="onb-email"
                           type="email"
                           value={onbEmail}
                           onChange={(e) => setOnbEmail(e.target.value)}
                           placeholder="tu@email.com"
-                          className="w-full rounded-2xl border border-white/[0.08] bg-[#0A0C0A] py-2.5 pl-9 pr-3 text-sm text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
+                          className="w-full rounded-2xl border border-white/[0.12] bg-[#0A0C0A] py-2.5 pl-9 pr-3 text-sm text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-1.5">
-                      <span className="block text-xs font-medium text-[#9CA39B]">
+                      <span className="block text-xs font-medium text-[#ACB7B4]">
                         Nivel de experiencia
                       </span>
-                      <div className="grid grid-cols-3 gap-1 rounded-full border border-white/[0.08] bg-[#0A0C0A] p-1">
+                      <div className="grid grid-cols-3 gap-1 rounded-full border border-white/[0.12] bg-[#0A0C0A] p-1">
                         {(
                           [
                             "Principiante",
@@ -590,7 +601,7 @@ function LoginPageContent() {
                             className={`rounded-full py-1.5 text-[11px] font-bold transition-colors ${
                               onbLevel === lvl
                                 ? "bg-[#C8F542] text-[#0A0C0A]"
-                                : "text-[#9CA39B] hover:text-white"
+                                : "text-[#ACB7B4] hover:text-white"
                             }`}
                           >
                             {lvl}
@@ -602,7 +613,7 @@ function LoginPageContent() {
                     <div className="space-y-1">
                       <label
                         htmlFor="onb-goal"
-                        className="block text-xs font-medium text-[#9CA39B]"
+                        className="block text-xs font-medium text-[#ACB7B4]"
                       >
                         Objetivo principal
                       </label>
@@ -612,14 +623,14 @@ function LoginPageContent() {
                         value={onbGoal}
                         onChange={(e) => setOnbGoal(e.target.value)}
                         placeholder="Ej: Ganar fuerza, hipertrofia o salud"
-                        className="w-full rounded-2xl border border-white/[0.08] bg-[#0A0C0A] px-3.5 py-2.5 text-sm text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
+                        className="w-full rounded-2xl border border-white/[0.12] bg-[#0A0C0A] px-3.5 py-2.5 text-sm text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
                       />
                     </div>
 
                     <div className="space-y-1">
                       <label
                         htmlFor="onb-health"
-                        className="block text-xs font-medium text-[#9CA39B]"
+                        className="block text-xs font-medium text-[#ACB7B4]"
                       >
                         Lesiones o molestias
                       </label>
@@ -629,7 +640,7 @@ function LoginPageContent() {
                         value={onbHealthNotes}
                         onChange={(e) => setOnbHealthNotes(e.target.value)}
                         placeholder="Ej: Molestia leve en rodilla derecha..."
-                        className="w-full resize-none rounded-2xl border border-white/[0.08] bg-[#0A0C0A] px-3.5 py-2.5 text-sm text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
+                        className="w-full resize-none rounded-2xl border border-white/[0.12] bg-[#0A0C0A] px-3.5 py-2.5 text-sm text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
                       />
                     </div>
                   </div>
@@ -657,7 +668,7 @@ function LoginPageContent() {
                     setEntryMode("student");
                     setOnbError(null);
                   }}
-                  className="flex w-full items-center justify-center gap-2 rounded-full border border-white/[0.08] bg-[#0A0C0A] px-4 py-2 text-xs font-semibold text-[#9CA39B] transition-colors hover:border-[#C8F542]/50 hover:text-white"
+                  className="flex w-full items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-[#0A0C0A] px-4 py-2 text-xs font-semibold text-[#ACB7B4] transition-colors hover:border-[#C8F542]/50 hover:text-white"
                 >
                   <ArrowLeft className="h-3.5 w-3.5 text-[#C8F542]" />
                   Usar otro código
@@ -666,7 +677,7 @@ function LoginPageContent() {
             ) : (
               <div>
                 {/* Selector de Tabs en cápsula para Entrenador */}
-                <div className="mb-6 grid grid-cols-2 rounded-full border border-white/[0.08] bg-[#0A0C0A] p-1">
+                <div className="mb-6 grid grid-cols-2 rounded-full border border-white/[0.12] bg-[#0A0C0A] p-1">
                   <button
                     type="button"
                     onClick={() => {
@@ -676,7 +687,7 @@ function LoginPageContent() {
                     className={`rounded-full px-3 py-2.5 text-xs font-bold transition-all sm:text-sm ${
                       trainerTab === "login"
                         ? "bg-[#C8F542] text-[#0A0C0A] shadow-sm"
-                        : "text-[#9CA39B] hover:text-white"
+                        : "text-[#ACB7B4] hover:text-white"
                     }`}
                   >
                     Iniciar Sesión
@@ -690,7 +701,7 @@ function LoginPageContent() {
                     className={`flex items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-xs font-bold transition-all sm:text-sm ${
                       trainerTab === "register_trainer"
                         ? "bg-[#C8F542] text-[#0A0C0A] shadow-sm"
-                        : "text-[#9CA39B] hover:text-white"
+                        : "text-[#ACB7B4] hover:text-white"
                     }`}
                   >
                     <UserPlus className="h-3.5 w-3.5" />
@@ -704,7 +715,7 @@ function LoginPageContent() {
                       <h2 className="text-2xl font-bold tracking-tight text-white">
                         Portal de Entrenador
                       </h2>
-                      <p className="mt-1 text-xs text-[#9CA39B]">
+                      <p className="mt-1 text-xs text-[#ACB7B4]">
                         Ingresá con tu cuenta de profesor para gestionar alumnos
                         y rutinas.
                       </p>
@@ -713,19 +724,19 @@ function LoginPageContent() {
                     <div className="space-y-1.5">
                       <label
                         htmlFor="login-email"
-                        className="block text-xs font-medium text-[#9CA39B]"
+                        className="block text-xs font-medium text-[#ACB7B4]"
                       >
                         Correo electrónico
                       </label>
                       <div className="relative">
-                        <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#697068]" />
+                        <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#85928E]" />
                         <input
                           id="login-email"
                           type="email"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="ernesto@kiloapp.fit"
-                          className="w-full rounded-2xl border border-white/[0.08] bg-[#0A0C0A] py-3.5 pl-11 pr-4 text-sm text-white placeholder-[#525852] outline-none transition-colors focus:border-[#C8F542]"
+                          className="w-full rounded-2xl border border-white/[0.12] bg-[#0A0C0A] py-3.5 pl-11 pr-4 text-sm text-white placeholder-[#525852] outline-none transition-colors focus:border-[#C8F542]"
                         />
                       </div>
                     </div>
@@ -733,24 +744,24 @@ function LoginPageContent() {
                     <div className="space-y-1.5">
                       <label
                         htmlFor="login-password"
-                        className="block text-xs font-medium text-[#9CA39B]"
+                        className="block text-xs font-medium text-[#ACB7B4]"
                       >
                         Contraseña
                       </label>
                       <div className="relative">
-                        <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#697068]" />
+                        <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#85928E]" />
                         <input
                           id="login-password"
                           type={showPassword ? "text" : "password"}
                           value={password}
                           onChange={(e) => setPassword(e.target.value)}
                           placeholder="••••••••"
-                          className="w-full rounded-2xl border border-white/[0.08] bg-[#0A0C0A] py-3.5 pl-11 pr-12 text-sm text-white placeholder-[#525852] outline-none transition-colors focus:border-[#C8F542]"
+                          className="w-full rounded-2xl border border-white/[0.12] bg-[#0A0C0A] py-3.5 pl-11 pr-12 text-sm text-white placeholder-[#525852] outline-none transition-colors focus:border-[#C8F542]"
                         />
                         <button
                           type="button"
                           onClick={() => setShowPassword((prev) => !prev)}
-                          className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-[#697068] hover:text-white"
+                          className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-[#85928E] hover:text-white"
                           aria-label={
                             showPassword
                               ? "Ocultar contraseña"
@@ -785,7 +796,7 @@ function LoginPageContent() {
                     <button
                       type="button"
                       onClick={handleTrainerQuickFill}
-                      className="flex w-full items-center justify-center gap-2 rounded-full border border-white/[0.08] bg-[#0A0C0A] px-4 py-2.5 text-xs font-semibold text-[#F7F9F5] transition-colors hover:border-[#C8F542]/60 hover:text-[#C8F542]"
+                      className="flex w-full items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-[#0A0C0A] px-4 py-2.5 text-xs font-semibold text-[#F7F9F5] transition-colors hover:border-[#C8F542]/60 hover:text-[#C8F542]"
                     >
                       <Dumbbell className="h-3.5 w-3.5 text-[#C8F542]" />
                       Autocompletar profesor demo (ernesto@kiloapp.fit)
@@ -797,7 +808,7 @@ function LoginPageContent() {
                       <h2 className="text-2xl font-bold tracking-tight text-white">
                         Alta de Entrenador
                       </h2>
-                      <p className="mt-1 text-xs text-[#9CA39B]">
+                      <p className="mt-1 text-xs text-[#ACB7B4]">
                         Creá tu espacio B2B para gestionar alumnos, rutinas y
                         progresos.
                       </p>
@@ -805,7 +816,7 @@ function LoginPageContent() {
 
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <div className="space-y-1">
-                        <label className="block text-xs font-medium text-[#9CA39B]">
+                        <label className="block text-xs font-medium text-[#ACB7B4]">
                           Nombre completo
                         </label>
                         <input
@@ -813,11 +824,11 @@ function LoginPageContent() {
                           value={trainerName}
                           onChange={(e) => setTrainerName(e.target.value)}
                           placeholder="Ej: Laura Méndez"
-                          className="w-full rounded-2xl border border-white/[0.08] bg-[#0A0C0A] px-4 py-3 text-sm text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
+                          className="w-full rounded-2xl border border-white/[0.12] bg-[#0A0C0A] px-4 py-3 text-sm text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="block text-xs font-medium text-[#9CA39B]">
+                        <label className="block text-xs font-medium text-[#ACB7B4]">
                           Estudio / Marca
                         </label>
                         <input
@@ -825,13 +836,13 @@ function LoginPageContent() {
                           value={studioName}
                           onChange={(e) => setStudioName(e.target.value)}
                           placeholder="Ej: Apex Coaching"
-                          className="w-full rounded-2xl border border-white/[0.08] bg-[#0A0C0A] px-4 py-3 text-sm text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
+                          className="w-full rounded-2xl border border-white/[0.12] bg-[#0A0C0A] px-4 py-3 text-sm text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-1">
-                      <label className="block text-xs font-medium text-[#9CA39B]">
+                      <label className="block text-xs font-medium text-[#ACB7B4]">
                         Especialidad principal
                       </label>
                       <input
@@ -839,12 +850,12 @@ function LoginPageContent() {
                         value={specialty}
                         onChange={(e) => setSpecialty(e.target.value)}
                         placeholder="Ej: Fuerza, Hipertrofia o Running"
-                        className="w-full rounded-2xl border border-white/[0.08] bg-[#0A0C0A] px-4 py-3 text-sm text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
+                        className="w-full rounded-2xl border border-white/[0.12] bg-[#0A0C0A] px-4 py-3 text-sm text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
                       />
                     </div>
 
                     <div className="space-y-1">
-                      <label className="block text-xs font-medium text-[#9CA39B]">
+                      <label className="block text-xs font-medium text-[#ACB7B4]">
                         Email profesional
                       </label>
                       <input
@@ -852,12 +863,12 @@ function LoginPageContent() {
                         value={registerEmail}
                         onChange={(e) => setRegisterEmail(e.target.value)}
                         placeholder="coach@tumarca.com"
-                        className="w-full rounded-2xl border border-white/[0.08] bg-[#0A0C0A] px-4 py-3 text-sm text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
+                        className="w-full rounded-2xl border border-white/[0.12] bg-[#0A0C0A] px-4 py-3 text-sm text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
                       />
                     </div>
 
                     <div className="space-y-1">
-                      <label className="block text-xs font-medium text-[#9CA39B]">
+                      <label className="block text-xs font-medium text-[#ACB7B4]">
                         Contraseña
                       </label>
                       <input
@@ -865,7 +876,7 @@ function LoginPageContent() {
                         value={registerPassword}
                         onChange={(e) => setRegisterPassword(e.target.value)}
                         placeholder="Mínimo 4 caracteres"
-                        className="w-full rounded-2xl border border-white/[0.08] bg-[#0A0C0A] px-4 py-3 text-sm text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
+                        className="w-full rounded-2xl border border-white/[0.12] bg-[#0A0C0A] px-4 py-3 text-sm text-white placeholder-[#525852] outline-none focus:border-[#C8F542]"
                       />
                     </div>
 
@@ -887,7 +898,7 @@ function LoginPageContent() {
                   </form>
                 )}
 
-                <div className="mt-5 border-t border-white/[0.08] pt-4">
+                <div className="mt-5 border-t border-white/[0.12] pt-4">
                   <button
                     type="button"
                     onClick={() => {
@@ -895,7 +906,7 @@ function LoginPageContent() {
                       setLoginError(null);
                       setRegisterError(null);
                     }}
-                    className="flex w-full items-center justify-center gap-2 rounded-full border border-white/[0.08] bg-[#0A0C0A] px-4 py-2.5 text-xs font-semibold text-[#9CA39B] transition-colors hover:border-[#C8F542]/50 hover:text-white"
+                    className="flex w-full items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-[#0A0C0A] px-4 py-2.5 text-xs font-semibold text-[#ACB7B4] transition-colors hover:border-[#C8F542]/50 hover:text-white"
                   >
                     <ArrowLeft className="h-3.5 w-3.5 text-[#C8F542]" />
                     Volver a ingresar como alumno con código
@@ -905,6 +916,7 @@ function LoginPageContent() {
             )}
           </div>
         </section>
+        </div>
       </main>
     </div>
   );
@@ -914,7 +926,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#0A0C0A] text-sm text-[#9CA39B]">
+        <div className="flex min-h-screen items-center justify-center bg-[#0A0C0A] text-sm text-[#ACB7B4]">
           Cargando KiloApp...
         </div>
       }

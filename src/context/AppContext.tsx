@@ -9,6 +9,7 @@ import React, {
 } from "react";
 import {
   INITIAL_EXERCISES,
+  INITIAL_ROUTINE_TEMPLATES,
   INITIAL_ROUTINES,
   INITIAL_STUDENTS,
   INITIAL_TRAINERS,
@@ -17,14 +18,17 @@ import {
 import {
   Exercise,
   ExperienceLevel,
+  FeeStatus,
   Routine,
+  RoutineDay,
+  RoutineTemplate,
   Student,
   Trainer,
   UserRole,
   WorkoutSession,
 } from "@/types";
 
-const STORAGE_KEY = "kiloapp_mvp_state_v8";
+const STORAGE_KEY = "kiloapp_mvp_state_v10";
 
 interface PersistedState {
   currentRole: UserRole | null;
@@ -34,6 +38,7 @@ interface PersistedState {
   students: Student[];
   exercises: Exercise[];
   routines: Routine[];
+  routineTemplates: RoutineTemplate[];
   workoutSessions: WorkoutSession[];
 }
 
@@ -45,6 +50,7 @@ const DEFAULT_STATE: PersistedState = {
   students: INITIAL_STUDENTS,
   exercises: INITIAL_EXERCISES,
   routines: INITIAL_ROUTINES,
+  routineTemplates: INITIAL_ROUTINE_TEMPLATES,
   workoutSessions: INITIAL_WORKOUT_SESSIONS,
 };
 
@@ -60,6 +66,9 @@ interface AddStudentInput {
   email?: string;
   phone?: string;
   goal?: string;
+  templateId?: string;
+  monthlyFee?: number;
+  feeStatus?: FeeStatus;
 }
 
 interface AddExerciseInput {
@@ -120,6 +129,14 @@ interface AppContextValue extends PersistedState {
   ) => void;
   addStudent: (data: AddStudentInput) => Student;
   toggleStudentStatus: (studentId: string) => void;
+  deleteStudent: (studentId: string) => void;
+  markStudentFeePaid: (studentId: string) => void;
+  cycleStudentFeeStatus: (studentId: string) => void;
+  updateStudentFee: (
+    studentId: string,
+    patch: { monthlyFee?: number; feeStatus?: FeeStatus; feeDueDate?: string }
+  ) => void;
+  addTrainerInviteCredits: (trainerId: string, amount: number) => void;
   addExercise: (data: AddExerciseInput) => Exercise;
   updateExercise: (
     exerciseId: string,
@@ -127,6 +144,17 @@ interface AppContextValue extends PersistedState {
   ) => void;
   deleteExercise: (exerciseId: string) => void;
   saveRoutine: (routine: Routine) => void;
+  saveRoutineTemplate: (input: {
+    name: string;
+    description: string;
+    goalTag: string;
+    days: RoutineDay[];
+  }) => RoutineTemplate;
+  deleteRoutineTemplate: (templateId: string) => void;
+  applyTemplateToStudent: (
+    studentId: string,
+    templateId: string
+  ) => Routine | null;
   addWorkoutSession: (session: WorkoutSession) => void;
   updateTrainer: (
     trainerId: string,
@@ -142,6 +170,7 @@ interface AppContextValue extends PersistedState {
       tiktok?: string;
       youtube?: string;
       website?: string;
+      paymentAlias?: string;
     }
   ) => void;
   toggleTrainerStatus: (trainerId: string) => void;
@@ -155,6 +184,24 @@ function getInitials(name: string): string {
   if (parts.length === 0) return "KA";
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+function addDaysFromToday(days: number): string {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+function cloneRoutineDays(days: RoutineDay[], prefix: string): RoutineDay[] {
+  return days.map((day, dIdx) => ({
+    ...day,
+    id: `${prefix}-d-${dIdx + 1}-${Date.now()}`,
+    dayNumber: dIdx + 1,
+    exercises: day.exercises.map((item, eIdx) => ({
+      ...item,
+      id: `${prefix}-e-${dIdx + 1}-${eIdx + 1}-${Math.floor(Math.random() * 10000)}`,
+    })),
+  }));
 }
 
 const listeners = new Set<() => void>();
@@ -181,6 +228,9 @@ function parseStoredState(raw: string | null): PersistedState {
       routines: Array.isArray(parsed.routines)
         ? parsed.routines
         : DEFAULT_STATE.routines,
+      routineTemplates: Array.isArray(parsed.routineTemplates)
+        ? parsed.routineTemplates
+        : DEFAULT_STATE.routineTemplates,
       workoutSessions: Array.isArray(parsed.workoutSessions)
         ? parsed.workoutSessions
         : DEFAULT_STATE.workoutSessions,
@@ -465,10 +515,21 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const addStudent = useCallback(
     (data: AddStudentInput): Student => {
-      const id = `student-${Date.now()}`;
+      const now = Date.now();
+      const id = `student-${now}`;
       const initials = getInitials(data.name);
       const randomNum = Math.floor(10 + Math.random() * 89);
-      const routineId = `routine-${Date.now()}`;
+      const routineId = `routine-${now}`;
+      const feeStatus: FeeStatus = data.feeStatus ?? "due_soon";
+      const monthlyFee =
+        typeof data.monthlyFee === "number" && data.monthlyFee > 0
+          ? Math.round(data.monthlyFee)
+          : 35000;
+
+      const selectedTemplate = data.templateId
+        ? state.routineTemplates.find((tpl) => tpl.id === data.templateId)
+        : undefined;
+
       const newStudent: Student = {
         id,
         trainerId: state.activeTrainerId,
@@ -477,6 +538,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         phone: data.phone?.trim() || "",
         goal: data.goal?.trim() || "Entrenamiento General",
         onboardingCompleted: false,
+        monthlyFee,
+        feeStatus,
+        feeDueDate: addDaysFromToday(feeStatus === "paid" ? 30 : 5),
         avatarInitials: initials,
         status: "active",
         joinedAt: new Date().toISOString().slice(0, 10),
@@ -484,34 +548,52 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         currentRoutineId: routineId,
       };
 
-      const emptyRoutine: Routine = {
-        id: routineId,
-        studentId: id,
-        trainerId: state.activeTrainerId,
-        name: `Plan Inicial · ${newStudent.name}`,
-        description: "Rutina asignada desde el constructor de KiloApp.",
-        updatedAt: new Date().toISOString().slice(0, 10),
-        days: [
-          {
-            id: `${routineId}-day-1`,
-            dayNumber: 1,
-            name: "Día 1 · Base",
-            focus: "Sesión Inicial",
-            bodyFocus: "full_body",
-            exercises: [],
-          },
-        ],
-      };
+      const initialRoutine: Routine = selectedTemplate
+        ? {
+            id: routineId,
+            studentId: id,
+            trainerId: state.activeTrainerId,
+            name: selectedTemplate.name,
+            description: selectedTemplate.description,
+            updatedAt: new Date().toISOString().slice(0, 10),
+            days: cloneRoutineDays(selectedTemplate.days, routineId),
+          }
+        : {
+            id: routineId,
+            studentId: id,
+            trainerId: state.activeTrainerId,
+            name: "Plan Inicial",
+            description: "Rutina asignada desde el constructor de KiloApp.",
+            updatedAt: new Date().toISOString().slice(0, 10),
+            days: [
+              {
+                id: `${routineId}-day-1`,
+                dayNumber: 1,
+                name: "Día 1 · Base",
+                focus: "Sesión Inicial",
+                bodyFocus: "full_body",
+                exercises: [],
+              },
+            ],
+          };
 
       setState((prev) => ({
         ...prev,
         students: [newStudent, ...prev.students],
-        routines: [emptyRoutine, ...prev.routines],
+        routines: [initialRoutine, ...prev.routines],
+        trainers: prev.trainers.map((t) =>
+          t.id === state.activeTrainerId
+            ? {
+                ...t,
+                inviteCredits: Math.max(0, (t.inviteCredits ?? 5) - 1),
+              }
+            : t
+        ),
       }));
 
       return newStudent;
     },
-    [setState, state.activeTrainerId]
+    [setState, state.activeTrainerId, state.routineTemplates]
   );
 
   const toggleStudentStatus = useCallback(
@@ -522,6 +604,116 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           s.id === studentId
             ? { ...s, status: s.status === "active" ? "inactive" : "active" }
             : s
+        ),
+      }));
+    },
+    [setState]
+  );
+
+  const deleteStudent = useCallback(
+    (studentId: string) => {
+      setState((prev) => {
+        const remainingStudents = prev.students.filter(
+          (s) => s.id !== studentId
+        );
+        const nextActiveStudentId =
+          prev.activeStudentId === studentId
+            ? (remainingStudents[0]?.id ?? "")
+            : prev.activeStudentId;
+        return {
+          ...prev,
+          students: remainingStudents,
+          routines: prev.routines.filter((r) => r.studentId !== studentId),
+          workoutSessions: prev.workoutSessions.filter(
+            (w) => w.studentId !== studentId
+          ),
+          activeStudentId: nextActiveStudentId,
+        };
+      });
+    },
+    [setState]
+  );
+
+  const markStudentFeePaid = useCallback(
+    (studentId: string) => {
+      const nextDueDate = addDaysFromToday(30);
+      setState((prev) => ({
+        ...prev,
+        students: prev.students.map((s) =>
+          s.id === studentId
+            ? { ...s, feeStatus: "paid", feeDueDate: nextDueDate }
+            : s
+        ),
+      }));
+    },
+    [setState]
+  );
+
+  const cycleStudentFeeStatus = useCallback(
+    (studentId: string) => {
+      const order: FeeStatus[] = ["paid", "due_soon", "overdue"];
+      setState((prev) => ({
+        ...prev,
+        students: prev.students.map((s) => {
+          if (s.id !== studentId) return s;
+          const current = s.feeStatus ?? "paid";
+          const next = order[(order.indexOf(current) + 1) % order.length];
+          return {
+            ...s,
+            feeStatus: next,
+            feeDueDate:
+              next === "paid"
+                ? addDaysFromToday(30)
+                : next === "due_soon"
+                  ? addDaysFromToday(3)
+                  : addDaysFromToday(-7),
+          };
+        }),
+      }));
+    },
+    [setState]
+  );
+
+  const updateStudentFee = useCallback(
+    (
+      studentId: string,
+      patch: { monthlyFee?: number; feeStatus?: FeeStatus; feeDueDate?: string }
+    ) => {
+      setState((prev) => ({
+        ...prev,
+        students: prev.students.map((s) =>
+          s.id === studentId
+            ? {
+                ...s,
+                monthlyFee:
+                  patch.monthlyFee !== undefined
+                    ? Math.max(0, Math.round(patch.monthlyFee))
+                    : s.monthlyFee,
+                feeStatus: patch.feeStatus ?? s.feeStatus,
+                feeDueDate:
+                  patch.feeDueDate !== undefined
+                    ? patch.feeDueDate
+                    : s.feeDueDate,
+              }
+            : s
+        ),
+      }));
+    },
+    [setState]
+  );
+
+  const addTrainerInviteCredits = useCallback(
+    (trainerId: string, amount: number) => {
+      if (!Number.isFinite(amount) || amount <= 0) return;
+      setState((prev) => ({
+        ...prev,
+        trainers: prev.trainers.map((t) =>
+          t.id === trainerId
+            ? {
+                ...t,
+                inviteCredits: (t.inviteCredits ?? 0) + Math.round(amount),
+              }
+            : t
         ),
       }));
     },
@@ -584,11 +776,88 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           : [routine, ...prev.routines];
         return {
           ...prev,
+          students: prev.students.map((s) =>
+            s.id === routine.studentId ? { ...s, currentRoutineId: routine.id } : s
+          ),
           routines: updatedRoutines,
         };
       });
     },
     [setState]
+  );
+
+  const saveRoutineTemplate = useCallback(
+    (input: {
+      name: string;
+      description: string;
+      goalTag: string;
+      days: RoutineDay[];
+    }): RoutineTemplate => {
+      const id = `tpl-${Date.now()}`;
+      const newTemplate: RoutineTemplate = {
+        id,
+        trainerId: state.activeTrainerId,
+        name: input.name.trim(),
+        description:
+          input.description.trim() || "Plantilla guardada en KiloApp.",
+        goalTag: input.goalTag.trim() || "Personalizada",
+        days: cloneRoutineDays(input.days, id),
+        createdAt: new Date().toISOString().slice(0, 10),
+      };
+      setState((prev) => ({
+        ...prev,
+        routineTemplates: [newTemplate, ...prev.routineTemplates],
+      }));
+      return newTemplate;
+    },
+    [setState, state.activeTrainerId]
+  );
+
+  const deleteRoutineTemplate = useCallback(
+    (templateId: string) => {
+      setState((prev) => ({
+        ...prev,
+        routineTemplates: prev.routineTemplates.filter(
+          (tpl) => tpl.id !== templateId
+        ),
+      }));
+    },
+    [setState]
+  );
+
+  const applyTemplateToStudent = useCallback(
+    (studentId: string, templateId: string): Routine | null => {
+      const student = state.students.find((s) => s.id === studentId);
+      const template = state.routineTemplates.find((t) => t.id === templateId);
+      if (!student || !template) return null;
+
+      const routineId = student.currentRoutineId || `routine-${Date.now()}`;
+      const clonedRoutine: Routine = {
+        id: routineId,
+        studentId: student.id,
+        trainerId: state.activeTrainerId,
+        name: template.name,
+        description: template.description,
+        updatedAt: new Date().toISOString().slice(0, 10),
+        days: cloneRoutineDays(template.days, routineId),
+      };
+
+      setState((prev) => {
+        const exists = prev.routines.some((r) => r.id === routineId);
+        return {
+          ...prev,
+          students: prev.students.map((s) =>
+            s.id === studentId ? { ...s, currentRoutineId: routineId } : s
+          ),
+          routines: exists
+            ? prev.routines.map((r) => (r.id === routineId ? clonedRoutine : r))
+            : [clonedRoutine, ...prev.routines],
+        };
+      });
+
+      return clonedRoutine;
+    },
+    [setState, state.activeTrainerId, state.routineTemplates, state.students]
   );
 
   const addWorkoutSession = useCallback(
@@ -616,6 +885,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         tiktok?: string;
         youtube?: string;
         website?: string;
+        paymentAlias?: string;
       }
     ) => {
       setState((prev) => ({
@@ -635,6 +905,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
                 tiktok: patch.tiktok?.trim() || undefined,
                 youtube: patch.youtube?.trim() || undefined,
                 website: patch.website?.trim() || undefined,
+                paymentAlias: patch.paymentAlias?.trim() || undefined,
                 avatarInitials: getInitials(patch.name),
               }
             : t
@@ -699,10 +970,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       updateStudentProfile,
       addStudent,
       toggleStudentStatus,
+      deleteStudent,
+      markStudentFeePaid,
+      cycleStudentFeeStatus,
+      updateStudentFee,
+      addTrainerInviteCredits,
       addExercise,
       updateExercise,
       deleteExercise,
       saveRoutine,
+      saveRoutineTemplate,
+      deleteRoutineTemplate,
+      applyTemplateToStudent,
       addWorkoutSession,
       updateTrainer,
       toggleTrainerStatus,
@@ -723,10 +1002,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       updateStudentProfile,
       addStudent,
       toggleStudentStatus,
+      deleteStudent,
+      markStudentFeePaid,
+      cycleStudentFeeStatus,
+      updateStudentFee,
+      addTrainerInviteCredits,
       addExercise,
       updateExercise,
       deleteExercise,
       saveRoutine,
+      saveRoutineTemplate,
+      deleteRoutineTemplate,
+      applyTemplateToStudent,
       addWorkoutSession,
       updateTrainer,
       toggleTrainerStatus,

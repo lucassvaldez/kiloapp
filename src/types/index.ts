@@ -26,6 +26,8 @@ export interface Trainer {
   tiktok?: string;
   youtube?: string;
   website?: string;
+  paymentAlias?: string;
+  inviteCredits?: number;
   avatarInitials: string;
   status: "active" | "suspended";
   joinedAt: string;
@@ -33,6 +35,8 @@ export interface Trainer {
 }
 
 export type ExperienceLevel = "Principiante" | "Intermedio" | "Avanzado";
+
+export type FeeStatus = "paid" | "due_soon" | "overdue";
 
 export interface Student {
   id: string;
@@ -45,6 +49,9 @@ export interface Student {
   experienceLevel?: ExperienceLevel;
   healthNotes?: string;
   onboardingCompleted?: boolean;
+  monthlyFee?: number;
+  feeStatus?: FeeStatus;
+  feeDueDate?: string;
   avatarInitials: string;
   status: "active" | "inactive";
   joinedAt: string;
@@ -96,6 +103,16 @@ export interface Routine {
   description: string;
   updatedAt: string;
   days: RoutineDay[];
+}
+
+export interface RoutineTemplate {
+  id: string;
+  trainerId: string;
+  name: string;
+  description: string;
+  goalTag: string;
+  days: RoutineDay[];
+  createdAt: string;
 }
 
 export interface LoggedSet {

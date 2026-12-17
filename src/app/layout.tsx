@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { JetBrains_Mono, Outfit } from "next/font/google";
 import { AppProvider } from "@/context/AppContext";
 import { DemoRoleSwitcher } from "@/components/DemoRoleSwitcher";
+import { MobileKeyboardGuard } from "@/components/shared/MobileKeyboardGuard";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-screen bg-[#0A0C0A] text-[#F7F9F5]">
         <AppProvider>
+          <MobileKeyboardGuard />
           {children}
           <DemoRoleSwitcher />
         </AppProvider>

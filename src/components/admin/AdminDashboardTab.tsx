@@ -4,8 +4,10 @@ import React, { useMemo, useState } from "react";
 import {
   Activity,
   ArrowRight,
+  ChevronDown,
   Database,
   Info,
+  KeyRound,
   Search,
   ShieldCheck,
   Users,
@@ -22,11 +24,41 @@ interface AdminDashboardTabProps {
 type TrainerFilter = "all" | "active" | "suspended";
 
 export function AdminDashboardTab({ onOpenLibrary }: AdminDashboardTabProps) {
-  const { trainers, students, exercises, workoutSessions, toggleTrainerStatus } =
-    useApp();
+  const {
+    trainers,
+    students,
+    exercises,
+    workoutSessions,
+    toggleTrainerStatus,
+    addTrainerInviteCredits,
+  } = useApp();
 
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<TrainerFilter>("all");
+  const [showCoverageDetail, setShowCoverageDetail] = useState(false);
+  const [creditInputs, setCreditInputs] = useState<Record<string, string>>({});
+  const [creditFlash, setCreditFlash] = useState<{
+    trainerId: string;
+    amount: number;
+  } | null>(null);
+
+  const handleSubmitCustomCredits = (
+    e: React.FormEvent,
+    trainerId: string
+  ) => {
+    e.preventDefault();
+    const parsed = Math.floor(Number(creditInputs[trainerId] ?? ""));
+    if (!Number.isFinite(parsed) || parsed <= 0) return;
+
+    addTrainerInviteCredits(trainerId, parsed);
+    setCreditInputs((prev) => ({ ...prev, [trainerId]: "" }));
+    setCreditFlash({ trainerId, amount: parsed });
+    window.setTimeout(() => {
+      setCreditFlash((cur) =>
+        cur?.trainerId === trainerId && cur?.amount === parsed ? null : cur
+      );
+    }, 1600);
+  };
 
   // Conteo real de alumnos por entrenador (si el entrenador tiene alumnos en state.students usa ese valor; si no, studentsCount mock)
   const trainerStudentCountMap = useMemo(() => {
@@ -86,71 +118,88 @@ export function AdminDashboardTab({ onOpenLibrary }: AdminDashboardTabProps) {
     }));
   }, [exercises]);
 
+  const coveredGroupsCount = useMemo(
+    () => globalCoverage.filter((item) => item.count > 0).length,
+    [globalCoverage]
+  );
+  const coveragePct =
+    globalCoverage.length > 0
+      ? Math.round((coveredGroupsCount / globalCoverage.length) * 100)
+      : 0;
+
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-white">
           Dashboard de Plataforma
         </h1>
-        <p className="mt-1 text-sm text-[#9CA39B]">
+        <p className="mt-1 text-sm text-[#ACB7B4]">
           Control global de entrenadores B2B, volumen de alumnos y biblioteca
           base.
         </p>
       </div>
 
-      {/* 4 KPIs Generales */}
+      {/* 4 KPIs Generales de alto contraste */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="rounded-2xl border border-white/[0.08] bg-[#151815] p-4">
-          <div className="flex items-center justify-between text-xs text-[#9CA39B]">
+        <div className="rounded-[24px] bg-[#C8F542] p-4 text-[#0A0C0A] shadow-[0_10px_28px_rgba(200,245,66,0.16)]">
+          <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#0A0C0A]/75">
             <span>Entrenadores Activos</span>
-            <ShieldCheck className="h-4 w-4 text-[#C8F542]" />
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1E2424] text-[#C8F542] shadow-sm">
+              <ShieldCheck className="h-4 w-4" />
+            </span>
           </div>
-          <p className="tabular-nums mt-2 text-2xl font-bold text-white">
+          <p className="tabular-nums mt-2 text-2xl font-extrabold text-[#0A0C0A]">
             {metrics.activeTrainers}{" "}
-            <span className="text-sm font-normal text-[#697068]">
+            <span className="text-sm font-semibold text-[#0A0C0A]/65">
               / {metrics.totalTrainers}
             </span>
           </p>
-          <p className="mt-0.5 text-[11px] text-[#697068]">
+          <p className="mt-0.5 text-[11px] font-semibold text-[#0A0C0A]/75">
             {metrics.suspendedTrainers} suspendido(s)
           </p>
         </div>
 
-        <div className="rounded-2xl border border-white/[0.08] bg-[#151815] p-4">
-          <div className="flex items-center justify-between text-xs text-[#9CA39B]">
+        <div className="rounded-[24px] border border-white/[0.12] bg-[#1E2424] p-4 text-white shadow-lg">
+          <div className="flex items-center justify-between gap-2 text-xs text-[#ACB7B4]">
             <span>Alumnos Totales</span>
-            <Users className="h-4 w-4 text-[#C8F542]" />
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#272F2F] text-[#C8F542]">
+              <Users className="h-4 w-4" />
+            </span>
           </div>
-          <p className="tabular-nums mt-2 text-2xl font-bold text-[#C8F542]">
+          <p className="tabular-nums mt-2 text-2xl font-extrabold text-[#C8F542]">
             {metrics.totalStudents}
           </p>
-          <p className="mt-0.5 text-[11px] text-[#697068]">
+          <p className="mt-0.5 text-[11px] text-[#85928E]">
             Distribuido entre estudios
           </p>
         </div>
 
-        <div className="rounded-2xl border border-white/[0.08] bg-[#151815] p-4">
-          <div className="flex items-center justify-between text-xs text-[#9CA39B]">
+        <div className="rounded-[24px] border border-white/[0.08] bg-[#161A19] p-4">
+          <div className="flex items-center justify-between gap-2 text-xs text-[#ACB7B4]">
             <span>Biblioteca Base Global</span>
-            <Database className="h-4 w-4 text-[#C8F542]" />
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#222726] text-[#C8F542]">
+              <Database className="h-4 w-4" />
+            </span>
           </div>
           <p className="tabular-nums mt-2 text-2xl font-bold text-white">
             {metrics.globalExercises}
           </p>
-          <p className="mt-0.5 text-[11px] text-[#697068]">
+          <p className="mt-0.5 text-[11px] text-[#85928E]">
             Ejercicios precargados
           </p>
         </div>
 
-        <div className="rounded-2xl border border-white/[0.08] bg-[#151815] p-4">
-          <div className="flex items-center justify-between text-xs text-[#9CA39B]">
+        <div className="rounded-[24px] border border-white/[0.08] bg-[#161A19] p-4">
+          <div className="flex items-center justify-between gap-2 text-xs text-[#ACB7B4]">
             <span>Sesiones Registradas</span>
-            <Activity className="h-4 w-4 text-[#C8F542]" />
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#222726] text-[#C8F542]">
+              <Activity className="h-4 w-4" />
+            </span>
           </div>
           <p className="tabular-nums mt-2 text-2xl font-bold text-white">
             {metrics.totalSessions}
           </p>
-          <p className="mt-0.5 text-[11px] text-[#697068]">
+          <p className="mt-0.5 text-[11px] text-[#85928E]">
             Actividad global en vivo
           </p>
         </div>
@@ -167,44 +216,44 @@ export function AdminDashboardTab({ onOpenLibrary }: AdminDashboardTabProps) {
             <h2 className="mt-0.5 text-xl font-extrabold tracking-tight text-white">
               Entrenadores Registrados
             </h2>
-            <p className="mt-1 text-xs text-[#9CA39B]">
+            <p className="mt-1 text-xs text-[#ACB7B4]">
               Usá el interruptor para activar o suspender el acceso de cada
               entrenador.
             </p>
           </div>
 
-          <span className="tabular-nums shrink-0 rounded-full border border-white/[0.08] bg-[#151815] px-3 py-1.5 text-xs font-bold text-white">
+          <span className="tabular-nums shrink-0 rounded-full border border-white/[0.12] bg-[#1E2424] px-3 py-1.5 text-xs font-bold text-white">
             {filteredTrainers.length}{" "}
-            <span className="font-medium text-[#697068]">
+            <span className="font-medium text-[#85928E]">
               / {metrics.totalTrainers}
             </span>
           </span>
         </div>
 
         {/* Buscador + Filtros balanceados en cápsula */}
-        <div className="space-y-2.5 rounded-[24px] border border-white/[0.08] bg-[#151815] p-3.5 lg:flex lg:items-center lg:justify-between lg:gap-3 lg:space-y-0">
+        <div className="space-y-2.5 rounded-[24px] border border-white/[0.12] bg-[#1E2424] p-3.5 lg:flex lg:items-center lg:justify-between lg:gap-3 lg:space-y-0">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#697068]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#85928E]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar entrenador, email o estudio..."
-              className="w-full rounded-full border border-white/[0.08] bg-[#0A0C0A] py-2.5 pl-10 pr-9 text-xs text-white placeholder-[#525852] outline-none transition-colors focus:border-[#C8F542] sm:text-sm"
+              className="h-11 w-full rounded-full border border-white/[0.12] bg-[#0A0C0A] py-2.5 pl-10 pr-9 text-sm text-white placeholder-[#525852] outline-none transition-colors focus:border-[#C8F542]"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Limpiar búsqueda"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#697068] hover:text-white"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#85928E] hover:text-white"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
             )}
           </div>
 
-          <div className="grid grid-cols-3 gap-1 rounded-full border border-white/[0.08] bg-[#0A0C0A] p-1 lg:w-auto lg:shrink-0">
+          <div className="grid grid-cols-3 gap-1 rounded-full border border-white/[0.12] bg-[#0A0C0A] p-1.5 lg:w-auto lg:shrink-0">
             {(
               [
                 {
@@ -230,10 +279,10 @@ export function AdminDashboardTab({ onOpenLibrary }: AdminDashboardTabProps) {
                   key={f.key}
                   type="button"
                   onClick={() => setStatusFilter(f.key)}
-                  className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full px-2 py-1.5 text-[11px] font-bold transition-colors sm:px-3 sm:text-xs ${
+                  className={`inline-flex min-h-10 items-center justify-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-bold transition-colors sm:px-3.5 ${
                     isSelected
                       ? "bg-[#C8F542] text-[#0A0C0A]"
-                      : "text-[#9CA39B] hover:text-white"
+                      : "text-[#ACB7B4] hover:text-white"
                   }`}
                 >
                   <span>{f.label}</span>
@@ -241,7 +290,7 @@ export function AdminDashboardTab({ onOpenLibrary }: AdminDashboardTabProps) {
                     className={`tabular-nums rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none ${
                       isSelected
                         ? "bg-[#0A0C0A]/15 text-[#0A0C0A]"
-                        : "bg-[#151815] text-[#697068]"
+                        : "bg-[#1E2424] text-[#85928E]"
                     }`}
                   >
                     {f.count}
@@ -253,12 +302,12 @@ export function AdminDashboardTab({ onOpenLibrary }: AdminDashboardTabProps) {
         </div>
 
         {filteredTrainers.length === 0 ? (
-          <div className="rounded-[24px] border border-white/[0.08] bg-[#151815] p-10 text-center">
-            <Users className="mx-auto mb-2.5 h-8 w-8 text-[#697068]" />
+          <div className="rounded-[24px] border border-white/[0.12] bg-[#1E2424] p-10 text-center">
+            <Users className="mx-auto mb-2.5 h-8 w-8 text-[#85928E]" />
             <p className="text-sm font-bold text-white">
               No hay entrenadores con ese filtro
             </p>
-            <p className="mt-1 text-xs text-[#9CA39B]">
+            <p className="mt-1 text-xs text-[#ACB7B4]">
               Probá limpiando el buscador o seleccionando otro estado.
             </p>
             <button
@@ -275,15 +324,16 @@ export function AdminDashboardTab({ onOpenLibrary }: AdminDashboardTabProps) {
         ) : (
           <>
             {/* Tabla Desktop */}
-            <div className="hidden overflow-x-auto rounded-[24px] border border-white/[0.08] bg-[#151815] md:block">
+            <div className="hidden overflow-x-auto rounded-[24px] border border-white/[0.12] bg-[#1E2424] md:block">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-white/[0.08] bg-[#0F120F] text-xs uppercase tracking-wider text-[#697068]">
+                <thead className="border-b border-white/[0.12] bg-[#141919] text-xs uppercase tracking-wider text-[#85928E]">
                   <tr>
                     <th className="px-5 py-3.5 font-semibold">Entrenador</th>
                     <th className="px-4 py-3.5 font-semibold">
                       Estudio / Especialidad
                     </th>
                     <th className="px-4 py-3.5 font-semibold">Alumnos</th>
+                    <th className="px-4 py-3.5 font-semibold">Cupos</th>
                     <th className="px-4 py-3.5 font-semibold">Alta</th>
                     <th className="px-4 py-3.5 font-semibold">Estado</th>
                     <th className="px-5 py-3.5 text-right font-semibold">
@@ -299,7 +349,7 @@ export function AdminDashboardTab({ onOpenLibrary }: AdminDashboardTabProps) {
                     return (
                       <tr
                         key={trainer.id}
-                        className="transition-colors hover:bg-[#1D211D]/40"
+                        className="transition-colors hover:bg-[#272F2F]/40"
                       >
                         <td className="px-5 py-4">
                           <div className="flex items-center gap-3">
@@ -307,7 +357,7 @@ export function AdminDashboardTab({ onOpenLibrary }: AdminDashboardTabProps) {
                               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                                 isActive
                                   ? "bg-[#C8F542]/15 text-[#C8F542]"
-                                  : "bg-zinc-800 text-[#697068]"
+                                  : "bg-zinc-800 text-[#85928E]"
                               }`}
                             >
                               {trainer.avatarInitials}
@@ -316,7 +366,7 @@ export function AdminDashboardTab({ onOpenLibrary }: AdminDashboardTabProps) {
                               <p className="font-semibold text-white">
                                 {trainer.name}
                               </p>
-                              <p className="text-xs text-[#9CA39B]">
+                              <p className="text-xs text-[#ACB7B4]">
                                 {trainer.email}
                               </p>
                             </div>
@@ -327,7 +377,7 @@ export function AdminDashboardTab({ onOpenLibrary }: AdminDashboardTabProps) {
                           <p className="font-medium text-[#F7F9F5]">
                             {trainer.studioName}
                           </p>
-                          <p className="text-xs text-[#697068]">
+                          <p className="text-xs text-[#85928E]">
                             {trainer.specialty}
                           </p>
                         </td>
@@ -338,7 +388,61 @@ export function AdminDashboardTab({ onOpenLibrary }: AdminDashboardTabProps) {
                           </span>
                         </td>
 
-                        <td className="px-4 py-4 text-xs text-[#9CA39B]">
+                        <td className="px-4 py-4">
+                          {(() => {
+                            const rawCredit = creditInputs[trainer.id] ?? "";
+                            const parsedCredit = Math.floor(Number(rawCredit));
+                            const isValidCredit =
+                              Number.isFinite(parsedCredit) && parsedCredit > 0;
+                            const hasFlashed =
+                              creditFlash?.trainerId === trainer.id;
+                            return (
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="tabular-nums inline-flex items-center gap-1 text-xs font-bold text-[#C8F542]">
+                                  <KeyRound className="h-3.5 w-3.5" />
+                                  {trainer.inviteCredits ?? 0}
+                                </span>
+                                <form
+                                  onSubmit={(e) =>
+                                    handleSubmitCustomCredits(e, trainer.id)
+                                  }
+                                  className="inline-flex items-center gap-1.5"
+                                >
+                                  <input
+                                    type="number"
+                                    inputMode="numeric"
+                                    min={1}
+                                    max={999}
+                                    value={rawCredit}
+                                    onChange={(e) =>
+                                      setCreditInputs((prev) => ({
+                                        ...prev,
+                                        [trainer.id]: e.target.value,
+                                      }))
+                                    }
+                                    placeholder="Cant."
+                                    aria-label={`Cupos a cargar a ${trainer.name}`}
+                                    className="tabular-nums h-8 w-16 rounded-xl border border-white/[0.12] bg-[#0A0C0A] px-2 text-center text-xs font-bold text-white placeholder-[#52525B] outline-none focus:border-[#C8F542]"
+                                  />
+                                  <button
+                                    type="submit"
+                                    disabled={!isValidCredit}
+                                    className="h-8 rounded-xl bg-[#C8F542] px-2.5 text-[11px] font-extrabold text-[#0A0C0A] transition-colors hover:bg-[#B7E632] disabled:cursor-not-allowed disabled:opacity-40"
+                                  >
+                                    Cargar
+                                  </button>
+                                </form>
+                                {hasFlashed && creditFlash && (
+                                  <span className="animate-kilo-pop rounded-full bg-[#C8F542]/15 px-2 py-0.5 text-[10px] font-extrabold text-[#C8F542]">
+                                    +{creditFlash.amount} ✓
+                                  </span>
+                                )}
+                              </div>
+                            );
+                          })()}
+                        </td>
+
+                        <td className="px-4 py-4 text-xs text-[#ACB7B4]">
                           {formatDateShort(trainer.joinedAt)}
                         </td>
 
@@ -376,7 +480,7 @@ export function AdminDashboardTab({ onOpenLibrary }: AdminDashboardTabProps) {
                               className={`inline-block h-5 w-5 transform rounded-full transition-transform ${
                                 isActive
                                   ? "translate-x-6 bg-[#0A0C0A]"
-                                  : "translate-x-1 bg-[#697068]"
+                                  : "translate-x-1 bg-[#85928E]"
                               }`}
                             />
                           </button>
@@ -397,7 +501,7 @@ export function AdminDashboardTab({ onOpenLibrary }: AdminDashboardTabProps) {
                 return (
                   <div
                     key={trainer.id}
-                    className="rounded-[24px] border border-white/[0.08] bg-[#151815] p-4 space-y-3"
+                    className="rounded-[24px] border border-white/[0.12] bg-[#1E2424] p-4 space-y-3"
                   >
                     {/* Nivel 1: Identidad */}
                     <div className="flex items-center gap-3">
@@ -405,7 +509,7 @@ export function AdminDashboardTab({ onOpenLibrary }: AdminDashboardTabProps) {
                         className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${
                           isActive
                             ? "bg-[#C8F542]/15 text-[#C8F542]"
-                            : "bg-zinc-800 text-[#697068]"
+                            : "bg-zinc-800 text-[#85928E]"
                         }`}
                       >
                         {trainer.avatarInitials}
@@ -414,20 +518,79 @@ export function AdminDashboardTab({ onOpenLibrary }: AdminDashboardTabProps) {
                         <p className="truncate text-sm font-extrabold text-white">
                           {trainer.name}
                         </p>
-                        <p className="truncate text-xs text-[#9CA39B]">
+                        <p className="truncate text-xs text-[#ACB7B4]">
                           {trainer.studioName} · {trainer.email}
                         </p>
                       </div>
                     </div>
 
                     {/* Nivel 2: Contexto en franja secundaria */}
-                    <div className="flex items-center justify-between gap-2 rounded-2xl border border-white/[0.06] bg-[#0A0C0A] px-3.5 py-2.5 text-xs">
-                      <span className="truncate font-medium text-[#F7F9F5]">
-                        {trainer.specialty}
-                      </span>
-                      <span className="tabular-nums shrink-0 font-bold text-[#C8F542]">
-                        {count} {count === 1 ? "alumno" : "alumnos"}
-                      </span>
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2 rounded-2xl border border-white/[0.06] bg-[#0A0C0A] px-3.5 py-2.5 text-xs">
+                        <span className="truncate font-medium text-[#F7F9F5]">
+                          {trainer.specialty}
+                        </span>
+                        <span className="tabular-nums shrink-0 font-bold text-[#C8F542]">
+                          {count} {count === 1 ? "alumno" : "alumnos"}
+                        </span>
+                      </div>
+
+                      {(() => {
+                        const rawCredit = creditInputs[trainer.id] ?? "";
+                        const parsedCredit = Math.floor(Number(rawCredit));
+                        const isValidCredit =
+                          Number.isFinite(parsedCredit) && parsedCredit > 0;
+                        const hasFlashed =
+                          creditFlash?.trainerId === trainer.id;
+                        return (
+                          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/[0.06] bg-[#0A0C0A] px-3.5 py-2 text-xs">
+                            <div className="flex items-center gap-2">
+                              <span className="inline-flex items-center gap-1.5 font-semibold text-[#ACB7B4]">
+                                <KeyRound className="h-3.5 w-3.5 text-[#C8F542]" />
+                                Cupos:{" "}
+                                <strong className="tabular-nums text-white">
+                                  {trainer.inviteCredits ?? 0}
+                                </strong>
+                              </span>
+                              {hasFlashed && creditFlash && (
+                                <span className="animate-kilo-pop rounded-full bg-[#C8F542]/15 px-2 py-0.5 text-[10px] font-extrabold text-[#C8F542]">
+                                  +{creditFlash.amount} ✓
+                                </span>
+                              )}
+                            </div>
+                            <form
+                              onSubmit={(e) =>
+                                handleSubmitCustomCredits(e, trainer.id)
+                              }
+                              className="flex items-center gap-1.5"
+                            >
+                              <input
+                                type="number"
+                                inputMode="numeric"
+                                min={1}
+                                max={999}
+                                value={rawCredit}
+                                onChange={(e) =>
+                                  setCreditInputs((prev) => ({
+                                    ...prev,
+                                    [trainer.id]: e.target.value,
+                                  }))
+                                }
+                                placeholder="Cant."
+                                aria-label={`Cupos a cargar a ${trainer.name}`}
+                                className="tabular-nums h-9 w-20 rounded-xl border border-white/[0.12] bg-[#141919] px-2.5 text-center text-xs font-bold text-white placeholder-[#52525B] outline-none focus:border-[#C8F542]"
+                              />
+                              <button
+                                type="submit"
+                                disabled={!isValidCredit}
+                                className="h-9 rounded-xl bg-[#C8F542] px-3 text-xs font-extrabold text-[#0A0C0A] transition-colors hover:bg-[#B7E632] disabled:cursor-not-allowed disabled:opacity-40"
+                              >
+                                Cargar
+                              </button>
+                            </form>
+                          </div>
+                        );
+                      })()}
                     </div>
 
                     {/* Nivel 3: Estado y Switch */}
@@ -463,7 +626,7 @@ export function AdminDashboardTab({ onOpenLibrary }: AdminDashboardTabProps) {
                           className={`inline-block h-5 w-5 transform rounded-full transition-transform ${
                             isActive
                               ? "translate-x-6 bg-[#0A0C0A]"
-                              : "translate-x-1 bg-[#697068]"
+                              : "translate-x-1 bg-[#85928E]"
                           }`}
                         />
                       </button>
@@ -475,7 +638,7 @@ export function AdminDashboardTab({ onOpenLibrary }: AdminDashboardTabProps) {
           </>
         )}
 
-        <div className="flex items-center gap-2 rounded-2xl border border-white/[0.08] bg-[#0F120F] px-4 py-3 text-xs text-[#9CA39B]">
+        <div className="flex items-center gap-2 rounded-2xl border border-white/[0.12] bg-[#141919] px-4 py-3 text-xs text-[#ACB7B4]">
           <Info className="h-4 w-4 shrink-0 text-[#C8F542]" />
           <span>
             Si suspendés a un entrenador (ej: <strong className="text-white">ernesto@kiloapp.fit</strong>),
@@ -485,42 +648,95 @@ export function AdminDashboardTab({ onOpenLibrary }: AdminDashboardTabProps) {
       </section>
 
       {/* Cobertura de Biblioteca Base Global */}
-      <section className="rounded-2xl border border-white/[0.08] bg-[#151815] p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="text-base font-bold text-white">
-              Cobertura de Biblioteca Base Global
+      <section className="space-y-3.5 rounded-[24px] border border-white/[0.12] bg-[#1E2424] p-4 sm:p-5">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#C8F542]">
+              Biblioteca Global
+            </p>
+            <h2 className="mt-0.5 text-base font-extrabold text-white">
+              Cobertura de Ejercicios
             </h2>
-            <p className="text-xs text-[#9CA39B]">
-              Distribución de ejercicios precargados disponibles para todos los
-              entrenadores.
+            <p className="mt-0.5 text-xs text-[#ACB7B4]">
+              Precargados para todos los entrenadores.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={onOpenLibrary}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#C8F542]/15 px-3.5 py-2 text-xs font-bold text-[#C8F542] transition-colors hover:bg-[#C8F542] hover:text-[#0A0C0A]"
-          >
-            Gestionar Biblioteca Global
-            <ArrowRight className="h-3.5 w-3.5" />
-          </button>
+          <div className="shrink-0 text-right">
+            <p className="tabular-nums text-2xl font-extrabold leading-none text-[#C8F542]">
+              {metrics.globalExercises}
+            </p>
+            <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-[#85928E]">
+              ejercicios
+            </p>
+          </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
-          {globalCoverage.map((item) => (
+        <div className="rounded-2xl border border-white/[0.06] bg-[#0A0C0A] p-3.5">
+          <div className="flex items-center justify-between gap-2 text-xs">
+            <span className="font-semibold text-[#F7F9F5]">
+              Grupos musculares cubiertos
+            </span>
+            <span className="tabular-nums font-bold text-[#C8F542]">
+              {coveredGroupsCount}/{globalCoverage.length}{" "}
+              <span className="text-[#ACB7B4]">({coveragePct}%)</span>
+            </span>
+          </div>
+
+          <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[#1E2424]">
             <div
-              key={item.group}
-              className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#0F120F] px-3 py-2.5"
-            >
-              <span className="text-xs font-medium text-[#F7F9F5]">
-                {item.group}
-              </span>
-              <span className="tabular-nums rounded-lg bg-[#C8F542]/15 px-2 py-0.5 text-xs font-bold text-[#C8F542]">
-                {item.count}
-              </span>
+              className="h-full rounded-full bg-[#C8F542] transition-all duration-300"
+              style={{ width: `${coveragePct}%` }}
+            />
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setShowCoverageDetail((prev) => !prev)}
+            className="mt-3 flex w-full items-center justify-between border-t border-white/[0.06] pt-2.5 text-xs font-semibold text-[#ACB7B4] transition-colors hover:text-white"
+          >
+            <span>
+              {showCoverageDetail
+                ? "Ocultar detalle por músculo"
+                : "Ver detalle por músculo"}
+            </span>
+            <ChevronDown
+              className={`h-4 w-4 text-[#C8F542] transition-transform duration-200 ${
+                showCoverageDetail ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+
+          {showCoverageDetail && (
+            <div className="animate-kilo-slide-down mt-2.5 divide-y divide-white/[0.06] border-t border-white/[0.08] pt-1">
+              {globalCoverage.map((item) => (
+                <div
+                  key={item.group}
+                  className="flex items-center justify-between py-2 text-xs"
+                >
+                  <span className="font-medium text-[#F7F9F5]">
+                    {item.group}
+                  </span>
+                  <span
+                    className={`tabular-nums font-bold ${
+                      item.count === 0 ? "text-amber-300" : "text-[#C8F542]"
+                    }`}
+                  >
+                    {item.count}
+                  </span>
+                </div>
+              ))}
             </div>
-          ))}
+          )}
         </div>
+
+        <button
+          type="button"
+          onClick={onOpenLibrary}
+          className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#C8F542] text-xs font-extrabold text-[#0A0C0A] shadow-[0_6px_20px_rgba(200,245,66,0.18)] transition-colors hover:bg-[#B7E632] active:scale-[0.98]"
+        >
+          <span>Gestionar Biblioteca Global</span>
+          <ArrowRight className="h-4 w-4" />
+        </button>
       </section>
     </div>
   );
